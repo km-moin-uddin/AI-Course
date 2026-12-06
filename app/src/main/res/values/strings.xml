@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bangla is the default locale. English lives in values-en with the same keys. -->
+    <string name="app_name">AI পথ</string>
+    <!-- Picks the font family in AppTheme: "bn" = Hind Siliguri, "en" = Plus Jakarta Sans. -->
+    <string name="font_locale" translatable="false">bn</string>
+
+    <!-- Navigation -->
+    <string name="nav_label">নেভিগেশন</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_learn">শিখুন</string>
+    <string name="nav_prompts">প্রম্পট</string>
+    <string name="nav_progress">অগ্রগতি</string>
+    <string name="cd_mentor">AI মেন্টর</string>
+    <string name="cd_back">ফিরে যান</string>
+
+    <!-- Screen titles -->
+    <string name="title_welcome">স্বাগতম</string>
+    <string name="title_goal">লক্ষ্য বেছে নিন</string>
+    <string name="title_interests">আগ্রহ ও সময়</string>
+    <string name="title_home">হোম</string>
+    <string name="title_path">শেখার পথ</string>
+    <string name="title_lesson">লেসন</string>
+    <string name="title_quiz">কুইজ</string>
+    <string name="title_done">লেসন সম্পন্ন!</string>
+    <string name="title_prompts">প্রম্পট লাইব্রেরি</string>
+    <string name="title_mentor">AI মেন্টর</string>
+    <string name="title_progress">আমার অগ্রগতি</string>
+    <string name="title_premium">AI পথ প্রিমিয়াম</string>
+    <string name="title_settings">সেটিংস</string>
+
+    <!-- Placeholder (M1) -->
+    <string name="placeholder_note">এই স্ক্রিনটা পরের ধাপে তৈরি হবে।</string>
+
+    <!-- Actions -->
+    <string name="action_start">শুরু করি</string>
+    <string name="action_continue">চালিয়ে যান</string>
+    <string name="action_build_path">আমার শেখার পথ তৈরি করুন</string>
+    <string name="action_start_lesson">শুরু করুন</string>
+    <string name="action_start_quiz">কুইজ শুরু করুন</string>
+    <string name="action_go_home">হোমে ফিরুন</string>
+    <string name="action_open_settings">সেটিংস</string>
+    <string name="action_open_premium">প্রিমিয়াম দেখুন</string>
+</resources>
