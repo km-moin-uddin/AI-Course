@@ -1,0 +1,26 @@
+{
+  "id": "earn.basics.01",
+  "schema": 1,
+  "title": "Earning with AI: hype vs reality",
+  "summary": "Tell what is real from what is hype",
+  "goal": "You will learn to separate realistic claims about earning with AI from hype.",
+  "steps": [
+    {
+      "title": "Check the claims",
+      "body": "When you see \"make a fortune overnight\", stop. Ask: what work, for whom, how long does it take, and where is the proof?"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You see \"guaranteed income with AI in your first month\". What do you do?",
+      "options": [
+        "Buy the paid course right away",
+        "Check the claim, because income is never guaranteed"
+      ],
+      "answer": 1,
+      "explain": "Income depends on the quality of your work, your effort and time. Be careful with anyone who promises it."
+    }
+  ],
+  "nextLessonId": "earn.basics.02",
+  "isDraft": true
+}

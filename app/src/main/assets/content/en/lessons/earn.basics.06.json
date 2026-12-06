@@ -1,0 +1,25 @@
+{
+  "id": "earn.basics.06",
+  "schema": 1,
+  "title": "Pricing your service",
+  "summary": "Set your first price",
+  "goal": "You will learn a simple way to set the first price for your service.",
+  "steps": [
+    {
+      "title": "Look at the market",
+      "body": "See what others charge for similar services. Work out how long one order takes. Start with a middle price and raise it as you gain experience."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What do you need to know before setting a price?",
+      "options": [
+        "How long one order takes and what others charge",
+        "Only how much money I need"
+      ],
+      "answer": 0,
+      "explain": "A price based on both your time and the market is one you can keep."
+    }
+  ],
+  "isDraft": true
+}

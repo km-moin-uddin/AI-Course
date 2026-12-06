@@ -37,15 +37,17 @@ import com.aipath.app.ui.components.TopTab
 import com.aipath.app.ui.theme.AppTheme
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    startDestination: Route,
+    navController: NavHostController = rememberNavController(),
+) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentTab = backStackEntry?.destination?.toTopTab()
 
     Box(Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
-            // M3 switches this to Home once onboarding is saved in DataStore.
-            startDestination = Route.Welcome,
+            startDestination = startDestination,
             enterTransition = { fadeIn(tween(250)) },
             exitTransition = { fadeOut(tween(250)) },
         ) {

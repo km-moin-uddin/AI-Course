@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pillars": [
+    { "id": "earn", "order": 1, "tracks": ["earn.basics"] },
+    { "id": "study", "order": 2, "tracks": ["study.smart"] },
+    { "id": "pro", "order": 3, "tracks": ["pro.teacher"] },
+    { "id": "daily", "order": 4, "tracks": ["daily.assistant"] }
+  ],
+  "tracks": [
+    {
+      "id": "earn.basics", "pillar": "earn", "order": 1, "isFree": true,
+      "interests": ["freelance", "video", "design", "writing", "marketing", "business"],
+      "lessons": [
+        { "id": "earn.basics.01", "minutes": 5, "level": "beginner" },
+        { "id": "earn.basics.02", "minutes": 6, "level": "beginner" },
+        { "id": "earn.basics.03", "minutes": 6, "level": "beginner" },
+        { "id": "earn.basics.04", "minutes": 7, "level": "beginner" },
+        { "id": "earn.basics.05", "minutes": 8, "level": "beginner" },
+        { "id": "earn.basics.06", "minutes": 6, "level": "beginner" }
+      ]
+    },
+    {
+      "id": "study.smart", "pillar": "study", "order": 1, "isFree": true,
+      "interests": ["study", "english"],
+      "lessons": [
+        { "id": "study.smart.01", "minutes": 6, "level": "beginner" }
+      ]
+    },
+    {
+      "id": "pro.teacher", "pillar": "pro", "order": 1, "isFree": true,
+      "interests": ["teaching", "office"],
+      "lessons": [
+        { "id": "pro.teacher.01", "minutes": 7, "level": "beginner" }
+      ]
+    },
+    {
+      "id": "daily.assistant", "pillar": "daily", "order": 1, "isFree": true,
+      "interests": ["safety", "office"],
+      "lessons": [
+        { "id": "daily.assistant.01", "minutes": 6, "level": "beginner" }
+      ]
+    }
+  ]
+}

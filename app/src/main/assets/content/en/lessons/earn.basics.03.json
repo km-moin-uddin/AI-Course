@@ -1,0 +1,26 @@
+{
+  "id": "earn.basics.03",
+  "schema": 1,
+  "title": "The free AI toolkit",
+  "summary": "Know which free tool fits which job",
+  "goal": "You will learn which kinds of free AI tools help with writing, design and video.",
+  "steps": [
+    {
+      "title": "Pick tools by task",
+      "body": "An AI chatbot for writing, a design tool for graphics, an editing app for video. Start with the free versions."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When you are just starting, which tools should you use first?",
+      "options": [
+        "Free versions, until you have learned the work",
+        "The most expensive paid tools"
+      ],
+      "answer": 0,
+      "explain": "Your first pieces of work can be done with free versions. Think about paid tools once you are earning."
+    }
+  ],
+  "nextLessonId": "earn.basics.04",
+  "isDraft": true
+}

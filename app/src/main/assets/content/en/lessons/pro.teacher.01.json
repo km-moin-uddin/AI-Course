@@ -1,0 +1,25 @@
+{
+  "id": "pro.teacher.01",
+  "schema": 1,
+  "title": "A lesson plan in 10 minutes with AI",
+  "summary": "Get a draft lesson plan",
+  "goal": "You will learn to make a draft lesson plan with AI and adapt it to your class.",
+  "steps": [
+    {
+      "title": "Make a draft",
+      "body": "Give AI the class, subject, time and your students' level, and ask for a draft plan. Then improve it with your own experience."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What do you do before using an AI lesson plan in class?",
+      "options": [
+        "Adapt it to my class and syllabus",
+        "Use it exactly as it is"
+      ],
+      "answer": 0,
+      "explain": "You know your students best. AI's draft is only a starting point."
+    }
+  ],
+  "isDraft": true
+}

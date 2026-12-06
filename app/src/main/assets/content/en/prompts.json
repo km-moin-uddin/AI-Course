@@ -1,0 +1,10 @@
+[
+  { "id": "p.earn.ideas", "category": "earn", "title": "Find service ideas", "body": "My skills: [skills]. I can give [2] hours a day. Suggest 5 small services I could sell using AI. For each one, tell me who would buy it and which free tools I would need.", "tags": ["freelancing", "getting started"] },
+  { "id": "p.earn.proposal", "category": "earn", "title": "Write a proposal to a client", "body": "Read this job description and write a short, polite proposal that mentions my sample work and says when I can deliver: [job description]", "tags": ["proposal", "client"] },
+  { "id": "p.earn.gig", "category": "earn", "title": "Write a gig description", "body": "Write a marketplace gig title and a 5-line description for [service]. Make it clear what the buyer gets, how many days it takes and how many revisions are included.", "tags": ["Fiverr", "gig"] },
+  { "id": "p.study.explain", "category": "study", "title": "Understand a hard topic", "body": "Explain [topic] to me in simple words with one real-life example. At the end, ask me 3 questions to check that I understood.", "tags": ["study"] },
+  { "id": "p.study.notes", "category": "study", "title": "Summarise your notes", "body": "Write the 5 main points of the text below in simple words, then make 3 questions that could come in an exam: [text]", "tags": ["notes", "exam"] },
+  { "id": "p.pro.teacher", "category": "pro", "title": "A 40-minute lesson plan", "body": "Make a 40-minute lesson plan on [subject] for [class] students: an opening question, the explanation, one group activity and 5 questions at the end.", "tags": ["teacher"] },
+  { "id": "p.pro.shop", "category": "pro", "title": "Write a product description", "body": "Write a short, attractive Facebook description for [product] from my shop. Price [price], delivery to [area].", "tags": ["business", "F-commerce"] },
+  { "id": "p.daily.budget", "category": "daily", "title": "Make a monthly budget", "body": "My monthly income is [income] and my regular costs are [list]. Make a simple budget for me and give 3 suggestions on where I could spend less.", "tags": ["budget"] }
+]

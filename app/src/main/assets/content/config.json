@@ -1,0 +1,9 @@
+{
+  "feedbackFormUrl": "[YOUR GOOGLE FORM URL]",
+  "aiApps": {
+    "chatgpt": "https://chatgpt.com/",
+    "gemini": "https://gemini.google.com/app"
+  },
+  "features": { "mentor": false, "premium": false },
+  "privacyPolicyUrl": "[YOUR PRIVACY POLICY URL]"
+}

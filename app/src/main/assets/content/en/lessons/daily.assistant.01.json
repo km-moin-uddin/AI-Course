@@ -1,0 +1,25 @@
+{
+  "id": "daily.assistant.01",
+  "schema": 1,
+  "title": "A monthly budget with AI",
+  "summary": "Make a simple budget",
+  "goal": "You will learn to make a simple monthly income and spending budget with AI's help.",
+  "steps": [
+    {
+      "title": "List your costs",
+      "body": "Give AI your monthly income and a list of regular costs. Never share bank or account numbers or passwords."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is safe to give AI when making a budget?",
+      "options": [
+        "A rough list of income and costs",
+        "My bank account number and password"
+      ],
+      "answer": 0,
+      "explain": "A budget only needs the numbers. Never share private or bank details."
+    }
+  ],
+  "isDraft": true
+}
