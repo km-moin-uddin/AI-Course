@@ -3,7 +3,7 @@
 ## Read first
 - The full product and build spec is in `BUILD_SPEC.md`. Read it before any work, and follow it.
 - Build milestone by milestone (BUILD_SPEC.md section 12). Do not start a new milestone until the current one builds, its tests pass, and the user has confirmed.
-- Design reference: the screen descriptions in BUILD_SPEC.md section 4 and the screenshots in `docs/design/` (if present).
+- Design reference: the screen descriptions in BUILD_SPEC.md section 4, plus the exact design source in `docs/design/*.dc.html` (one HTML file per screen; read `docs/design/README.md` for the screen list). Match colours, sizes, spacing, radius and Bangla copy from those files. They are reference only, not part of the build.
 
 ## Talking to the user
 - The user is Md Moin Uddin. Reply to him in Bengali (বাংলা). Code, comments, commit messages and file names stay in English.

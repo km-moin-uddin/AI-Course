@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>প্রম্পট লাইব্রেরি</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif}
+button,input{font-family:inherit}
+a{color:#0F766E;text-decoration:none}a:hover{color:#0B4F4A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F1; color: #14161A; position: relative; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">প্রম্পট লাইব্রেরি</h1>
+      <button type="button" aria-label="সেভ করা প্রম্পট" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      </button>
+    </div>
+
+    <label style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5F66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" aria-label="প্রম্পট খুঁজুন" placeholder="প্রম্পট খুঁজুন: ইমেইল, বাজেট, ডিজাইন…" style="flex: 1; border: 0; outline: none; background: transparent; font-size: 14px; color: #14161A">
+    </label>
+
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <button type="button" onClick="{{c_all}}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 0; background: {{bg_all}}; color: {{fg_all}}; font-size: 13px; font-weight: 700; cursor: pointer">সব</button>
+      <button type="button" onClick="{{c_earn}}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 0; background: {{bg_earn}}; color: {{fg_earn}}; font-size: 13px; font-weight: 700; cursor: pointer">আয়</button>
+      <button type="button" onClick="{{c_study}}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 0; background: {{bg_study}}; color: {{fg_study}}; font-size: 13px; font-weight: 700; cursor: pointer">পড়াশোনা</button>
+      <button type="button" onClick="{{c_pro}}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 0; background: {{bg_pro}}; color: {{fg_pro}}; font-size: 13px; font-weight: 700; cursor: pointer">পেশা</button>
+      <button type="button" onClick="{{c_daily}}" style="height: 40px; padding: 0 16px; flex-shrink: 0; border-radius: 999px; border: 0; background: {{bg_daily}}; color: {{fg_daily}}; font-size: 13px; font-weight: 700; cursor: pointer">দৈনন্দিন</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #DDF1EC; color: #0B4F4A; font-size: 11px; font-weight: 700">আয়</span>
+          <button type="button" aria-label="প্রম্পট কপি করুন" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F3F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <span style="font-size: 15px; font-weight: 800">সার্ভিস আইডিয়া খুঁজুন</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5B5F66">আমার দক্ষতা [দক্ষতা]। AI দিয়ে বিক্রি করা যায় এমন ৫টি ছোট সার্ভিসের আইডিয়া দাও…</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #DDF1EC; color: #0B4F4A; font-size: 11px; font-weight: 700">আয়</span>
+          <button type="button" aria-label="প্রম্পট কপি করুন" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F3F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <span style="font-size: 15px; font-weight: 800">ক্লায়েন্টকে প্রস্তাব লিখুন</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5B5F66">এই কাজের বিবরণ পড়ে ছোট, ভদ্র একটা প্রস্তাব লেখো, যেখানে আমার নমুনা কাজের কথা থাকবে…</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #E9E4FA; color: #4A3699; font-size: 11px; font-weight: 700">পড়াশোনা</span>
+          <button type="button" aria-label="প্রম্পট কপি করুন" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F3F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <span style="font-size: 15px; font-weight: 800">কঠিন টপিক সহজে বুঝুন</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5B5F66">[টপিক] আমাকে সহজ বাংলায় একটা বাস্তব উদাহরণসহ বুঝিয়ে দাও…</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #DCEBFA; color: #174B85; font-size: 11px; font-weight: 700">দৈনন্দিন</span>
+          <button type="button" aria-label="প্রম্পট কপি করুন" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F3F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <span style="font-size: 15px; font-weight: 800">মাসের বাজেট বানান</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #5B5F66">আমার মাসিক আয় [আয়], খরচ [তালিকা]। একটা সহজ বাজেট বানিয়ে দাও…</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(243,244,241,0), #F3F4F1 55%)"></div>
+  <div style="position: absolute; left: 16px; bottom: 20px">
+    <dc-import name="Nav" active="prompts" hint-size="358px,64px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { cat: 'all' };
+  renderVals() {
+    const v = {};
+    ['all', 'earn', 'study', 'pro', 'daily'].forEach((k) => {
+      const on = this.state.cat === k;
+      v['bg_' + k] = on ? '#14161A' : '#FFFFFF';
+      v['fg_' + k] = on ? '#FFFFFF' : '#14161A';
+      v['c_' + k] = () => this.setState({ cat: k });
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

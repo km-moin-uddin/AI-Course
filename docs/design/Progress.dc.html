@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অগ্রগতি</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif}
+button,input{font-family:inherit}
+a{color:#0F766E;text-decoration:none}a:hover{color:#0B4F4A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F1; color: #14161A; position: relative; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">আমার অগ্রগতি</h1>
+      <div style="display: flex; padding: 4px; background: #FFFFFF; border-radius: 999px">
+        <button type="button" onClick="{{pickWeek}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: {{weekBg}}; color: {{weekFg}}; font-size: 13px; font-weight: 700; cursor: pointer">সপ্তাহ</button>
+        <button type="button" onClick="{{pickMonth}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: {{monthBg}}; color: {{monthFg}}; font-size: 13px; font-weight: 700; cursor: pointer">মাস</button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 20px; font-weight: 800">২৯০</span>
+        <span style="font-size: 12px; color: #5B5F66">মোট XP</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 20px; font-weight: 800">৪৯ মি.</span>
+        <span style="font-size: 12px; color: #5B5F66">এই সপ্তাহে</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 20px; font-weight: 800">৪টি</span>
+        <span style="font-size: 12px; color: #5B5F66">লেসন শেষ</span>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 15px; font-weight: 800">প্রতিদিন শেখার সময়</span>
+        <span style="font-size: 12px; color: #5B5F66">মিনিটে</span>
+      </div>
+      <div style="height: 150px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; text-align: center">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">৭</span><div style="width: 100%; height: 63px; border-radius: 12px; background: #DDF1EC"></div><span style="font-size: 11px; color: #5B5F66">শনি</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">১০</span><div style="width: 100%; height: 90px; border-radius: 12px; background: #DDF1EC"></div><span style="font-size: 11px; color: #5B5F66">রবি</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">৫</span><div style="width: 100%; height: 45px; border-radius: 12px; background: #DDF1EC"></div><span style="font-size: 11px; color: #5B5F66">সোম</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">১২</span><div style="width: 100%; height: 108px; border-radius: 12px; background: #DDF1EC"></div><span style="font-size: 11px; color: #5B5F66">মঙ্গল</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">৮</span><div style="width: 100%; height: 72px; border-radius: 12px; background: #DDF1EC"></div><span style="font-size: 11px; color: #5B5F66">বুধ</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; font-weight: 700; color: #0F766E">৭</span><div style="width: 100%; height: 63px; border-radius: 12px; background: #0F766E"></div><span style="font-size: 11px; font-weight: 700; color: #0F766E">আজ</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; color: #5B5F66">–</span><div style="width: 100%; height: 6px; border-radius: 3px; background: #ECEBE6"></div><span style="font-size: 11px; color: #5B5F66">শুক্র</span></div>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 15px; font-weight: 800">পিলার অনুযায়ী</span>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">AI দিয়ে আয়</span><span style="color: #5B5F66">৪/৫৪ লেসন</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #DDF1EC"><div style="width: 8%; height: 8px; border-radius: 4px; background: #0F766E"></div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">দৈনন্দিন জীবনে AI</span><span style="color: #5B5F66">১/২০ লেসন</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #DCEBFA"><div style="width: 5%; height: 8px; border-radius: 4px; background: #1D5FA8"></div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1; background: #FEF0D7; border-radius: 22px; padding: 12px; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FDBA4D" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 3 2-1-2-1-4 0-7z"/></svg><span style="font-size: 12px; font-weight: 700; color: #78350F">৫ দিনের স্ট্রিক</span></div>
+      <div style="flex: 1; background: #E9E4FA; border-radius: 22px; padding: 12px; display: flex; align-items: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B45C2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span style="font-size: 12px; font-weight: 700; color: #3F3A55">প্রথম অফার লেখা</span></div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 16px; bottom: 20px">
+    <dc-import name="Nav" active="progress" hint-size="358px,64px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { range: 'week' };
+  renderVals() {
+    const w = this.state.range === 'week';
+    return {
+      weekBg: w ? '#14161A' : 'transparent',
+      weekFg: w ? '#FFFFFF' : '#45484E',
+      monthBg: w ? 'transparent' : '#14161A',
+      monthFg: w ? '#45484E' : '#FFFFFF',
+      pickWeek: () => this.setState({ range: 'week' }),
+      pickMonth: () => this.setState({ range: 'month' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

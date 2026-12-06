@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>প্রিমিয়াম</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif}
+button,input{font-family:inherit}
+a{color:#0F766E;text-decoration:none}a:hover{color:#0B4F4A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F1; color: #14161A; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="Home.dc.html" aria-label="বন্ধ করুন" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+    <span style="font-size: 13px; font-weight: 600; color: #5B5F66">কেনা আগের প্ল্যান ফেরত আনুন</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <span style="width: 72px; height: 72px; border-radius: 24px; background: #14161A; display: flex; align-items: center; justify-content: center">
+      <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z" fill="#FFFFFF"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" fill="#F59E0B"/></svg>
+    </span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 800">AI পথ প্রিমিয়াম</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5B5F66">শেখা দ্রুত করুন, আটকে গেলে মেন্টরকে জিজ্ঞেস করুন</p>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#0F766E"/></svg>AI মেন্টরকে দিনে আরও বেশি প্রশ্ন</div>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#0F766E"/></svg>সব পিলারের সব ট্র্যাক খোলা</div>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#0F766E"/></svg>প্র্যাকটিস টাস্কে AI ফিডব্যাক</div>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#0F766E"/></svg>ট্র্যাক শেষে সার্টিফিকেট</div>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="#0F766E"/></svg>বিজ্ঞাপন ছাড়া</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <button type="button" onClick="{{pickYear}}" style="position: relative; text-align: left; padding: 16px 14px 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{yearBd}}; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: #14161A">
+      <span style="position: absolute; top: -11px; left: 14px; padding: 3px 9px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 11px; font-weight: 700">সাশ্রয়ী</span>
+      <span style="font-size: 15px; font-weight: 800">বাৎসরিক</span>
+      <span style="font-size: 18px; font-weight: 800">৳ [দাম]<span style="font-size: 12px; font-weight: 600; color: #5B5F66"> / বছর</span></span>
+      <span style="font-size: 12px; color: #5B5F66">৭ দিন ফ্রি</span>
+    </button>
+    <button type="button" onClick="{{pickMonth}}" style="text-align: left; padding: 16px 14px 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{monthBd}}; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: #14161A">
+      <span style="font-size: 15px; font-weight: 800">মাসিক</span>
+      <span style="font-size: 18px; font-weight: 800">৳ [দাম]<span style="font-size: 12px; font-weight: 600; color: #5B5F66"> / মাস</span></span>
+      <span style="font-size: 12px; color: #5B5F66">যেকোনো সময় বাতিল</span>
+    </button>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <button type="button" style="height: 58px; border-radius: 999px; border: 0; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">{{cta}}</button>
+    <span style="text-align: center; font-size: 12px; line-height: 1.5; color: #5B5F66">Google Play-এর মাধ্যমে পেমেন্ট। ফ্রি অংশ সবসময় ফ্রি থাকবে।</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { plan: 'year' };
+  renderVals() {
+    const y = this.state.plan === 'year';
+    return {
+      yearBd: y ? '#0F766E' : '#FFFFFF',
+      monthBd: y ? '#FFFFFF' : '#0F766E',
+      cta: y ? '৭ দিন ফ্রিতে ব্যবহার করে দেখুন' : 'মাসিক প্ল্যান নিন',
+      pickYear: () => this.setState({ plan: 'year' }),
+      pickMonth: () => this.setState({ plan: 'month' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

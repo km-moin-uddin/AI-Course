@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>লক্ষ্য বেছে নিন</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif}
+button,input{font-family:inherit}
+a{color:#0F766E;text-decoration:none}a:hover{color:#0B4F4A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F4F1; color: #14161A; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <a href="Main.dc.html" aria-label="পেছনে যান" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; height: 8px; border-radius: 4px; background: #E1DFD8; position: relative">
+      <div style="width: 50%; height: 8px; border-radius: 4px; background: #0F766E"></div>
+    </div>
+    <span style="padding: 5px 10px; border-radius: 999px; background: #14161A; color: #FFFFFF; font-size: 12px; font-weight: 700">১/২</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.3; font-weight: 800">আপনি AI দিয়ে কী করতে চান?</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5B5F66">আপনার লক্ষ্য অনুযায়ী শেখার পথ সাজিয়ে দেব। পরে যেকোনো সময় বদলানো যাবে।</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <button type="button" onClick="{{pick_earn}}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{bd_earn}}; cursor: pointer; color: #14161A">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #DDF1EC; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">AI দিয়ে আয় করা</span>
+        <span style="font-size: 13px; color: #5B5F66">ফ্রিল্যান্সিং, কনটেন্ট, ছোট সার্ভিস</span>
+      </span>
+      <span style="width: 26px; height: 26px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{rd_earn}}; background: {{fill_earn}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button type="button" onClick="{{pick_study}}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{bd_study}}; cursor: pointer; color: #14161A">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #E9E4FA; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B45C2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v13c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 7v13"/></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">ছাত্র হিসেবে পড়াশোনা</span>
+        <span style="font-size: 13px; color: #5B5F66">নোট, অ্যাসাইনমেন্ট, পরীক্ষার প্রস্তুতি</span>
+      </span>
+      <span style="width: 26px; height: 26px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{rd_study}}; background: {{fill_study}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button type="button" onClick="{{pick_pro}}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{bd_pro}}; cursor: pointer; color: #14161A">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #FCE7DA; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B4501F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">নিজের পেশায় এগোনো</span>
+        <span style="font-size: 13px; color: #5B5F66">শিক্ষক, ব্যবসায়ী, অফিস কর্মী ও আরও</span>
+      </span>
+      <span style="width: 26px; height: 26px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{rd_pro}}; background: {{fill_pro}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button type="button" onClick="{{pick_daily}}" style="display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px; border-radius: 24px; background: #FFFFFF; border: 2px solid {{bd_daily}}; cursor: pointer; color: #14161A">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #DCEBFA; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D5FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">দৈনন্দিন জীবনে AI</span>
+        <span style="font-size: 13px; color: #5B5F66">বাজেট, আবেদন, ভ্রমণ, অনলাইন নিরাপত্তা</span>
+      </span>
+      <span style="width: 26px; height: 26px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{rd_daily}}; background: {{fill_daily}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="Interests.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 58px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 700">
+    চালিয়ে যান
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { g: 'earn' };
+  renderVals() {
+    const g = this.state.g;
+    const v = {};
+    ['earn', 'study', 'pro', 'daily'].forEach((k) => {
+      const on = g === k;
+      v['bd_' + k] = on ? '#0F766E' : '#FFFFFF';
+      v['rd_' + k] = on ? '#0F766E' : '#B9B6AE';
+      v['fill_' + k] = on ? '#0F766E' : '#FFFFFF';
+      v['pick_' + k] = () => this.setState({ g: k });
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
