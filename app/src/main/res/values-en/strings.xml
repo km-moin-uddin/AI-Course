@@ -79,4 +79,89 @@
     <string name="notif_permission_reason">To send your daily reminder, the app needs permission to show notifications.</string>
     <string name="notif_permission_allow">Allow</string>
     <string name="notif_permission_later">Not now</string>
+
+    <!-- Learning loop (M4) -->
+    <string name="lesson_number">Lesson %1$s</string>
+    <string name="minutes_long">%1$s min</string>
+    <string name="minutes_short">%1$s min</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Path (4.5) -->
+    <string name="cd_more_options">More options</string>
+    <string name="path_track_label">Track %1$s · %2$s lessons</string>
+    <string name="path_outcome">By the end you will have: %1$s</string>
+    <string name="path_current_meta">%1$s min · %2$s</string>
+    <string name="path_locked">Finish the previous lesson first</string>
+    <string name="path_reset">Reset track</string>
+    <string name="path_reset_title">Reset this track?</string>
+    <string name="path_reset_body">Lesson, practice and part progress in this track will be cleared. Earned XP stays.</string>
+    <string name="action_reset">Reset</string>
+    <string name="cd_lesson_done">Completed</string>
+    <string name="cd_lesson_locked">Locked</string>
+    <string name="cd_lesson_current">Next lesson</string>
+
+    <!-- Lesson (4.6) -->
+    <string name="cd_close_lesson">Close lesson</string>
+    <string name="cd_previous_part">Previous part</string>
+    <string name="cd_lesson_language">Switch this lesson\'s language</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_advanced">Advanced</string>
+    <string name="part_progress">Part %1$s of %2$s</string>
+    <string name="part_heading">Part %1$s of %2$s · %3$s</string>
+    <string name="part_goal">Goal and why it matters</string>
+    <string name="part_steps">Step by step</string>
+    <string name="part_paths">Free path / Paid path</string>
+    <string name="part_tips">Pro tips and a real example</string>
+    <string name="part_practice">Practice</string>
+    <string name="lesson_goal_label">Goal</string>
+    <string name="lesson_why_label">Why it matters</string>
+    <string name="lesson_step_of">Step %1$s of %2$s</string>
+    <string name="prompt_label">Prompt</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_open_chatgpt">Open in ChatGPT</string>
+    <string name="prompt_copied">Prompt copied. Paste it in your AI app.</string>
+    <string name="free_path">Free path</string>
+    <string name="paid_path">Paid path</string>
+    <string name="free_title">Start with zero cost</string>
+    <string name="free_limits">Limits: %1$s</string>
+    <string name="paid_title">What paid tools add</string>
+    <string name="paid_when">When to buy:</string>
+    <string name="example_title">Real-life example</string>
+    <string name="example_illustrative">This is an illustrative example character</string>
+    <string name="practice_title">Now do it yourself</string>
+    <string name="practice_caption">Tick what you have done. It is saved on your phone.</string>
+    <string name="earning_title">How this links to earning</string>
+    <string name="honesty_title">Honest notes</string>
+    <string name="draft_note">This lesson is still being written. The full version is coming soon.</string>
+    <string name="mentor_link">Stuck? Ask the AI Mentor</string>
+    <string name="action_next_part">Next part</string>
+    <string name="leave_title">Leave the lesson?</string>
+    <string name="leave_body">Your progress is saved.</string>
+    <string name="action_leave">Leave</string>
+    <string name="action_stay">Stay</string>
+    <string name="lesson_error">This lesson can\'t be opened right now</string>
+    <string name="lesson_error_body">Please try again a little later.</string>
+
+    <!-- Quiz (4.7) -->
+    <string name="cd_close_quiz">Back to the lesson</string>
+    <string name="quiz_question_label">Quiz · Question %1$s</string>
+    <string name="quiz_letters">ABCDEF</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_correct_xp">Correct! +%1$s XP</string>
+    <string name="quiz_wrong">Think again</string>
+    <string name="cd_answer_correct">Correct answer</string>
+    <string name="cd_answer_wrong">Wrong answer</string>
+
+    <!-- Lesson done (4.8) -->
+    <string name="done_default_message">Great! One more lesson done.</string>
+    <string name="done_xp_value">+%1$s</string>
+    <string name="done_streak_value">%1$s days</string>
+    <string name="done_streak_label">Streak</string>
+    <string name="done_correct_label">Correct answers</string>
+    <string name="done_outcomes_title">What you made</string>
+    <string name="done_next">Next lesson: %1$s</string>
+    <string name="done_back_to_path">Back to the path</string>
+    <string name="action_share">Share</string>
+    <string name="share_text">I finished \'%1$s\' today on the AI Path app.</string>
 </resources>

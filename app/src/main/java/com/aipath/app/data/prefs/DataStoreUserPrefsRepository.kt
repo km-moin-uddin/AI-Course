@@ -36,6 +36,12 @@ class DataStoreUserPrefsRepository @Inject constructor(
             stored[Keys.REMINDER_ENABLED] = updated.reminderEnabled
             stored[Keys.REMINDER_TIME] = updated.reminderTimeMinutes
             stored[Keys.NAME] = updated.name
+            val lastTrack = updated.lastTrackId
+            if (lastTrack == null) {
+                stored.remove(Keys.LAST_TRACK)
+            } else {
+                stored[Keys.LAST_TRACK] = lastTrack
+            }
         }
     }
 
@@ -51,6 +57,7 @@ class DataStoreUserPrefsRepository @Inject constructor(
             reminderTimeMinutes = this[Keys.REMINDER_TIME]
                 ?.takeIf { it in 0 until 24 * 60 } ?: defaults.reminderTimeMinutes,
             name = this[Keys.NAME] ?: defaults.name,
+            lastTrackId = this[Keys.LAST_TRACK],
         )
     }
 
@@ -62,5 +69,6 @@ class DataStoreUserPrefsRepository @Inject constructor(
         val REMINDER_ENABLED = booleanPreferencesKey("reminder_enabled")
         val REMINDER_TIME = intPreferencesKey("reminder_time_minutes")
         val NAME = stringPreferencesKey("name")
+        val LAST_TRACK = stringPreferencesKey("last_track_id")
     }
 }

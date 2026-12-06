@@ -19,6 +19,8 @@ data class UserPrefs(
     val reminderTimeMinutes: Int = DEFAULT_REMINDER_TIME,
     /** Optional display name, local only. */
     val name: String = "",
+    /** Track last opened on the Path screen; the Learn tab reopens it (BUILD_SPEC.md 8.5). */
+    val lastTrackId: String? = null,
 ) {
     companion object {
         const val DEFAULT_GOAL = "earn"

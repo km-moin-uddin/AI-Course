@@ -40,6 +40,20 @@ data class AppColors(
     val promptCard: Color,
     val onPromptCard: Color,
     val promptLabel: Color,
+    /** Body text on the mint (earn) tint, e.g. correct-answer feedback. */
+    val earnBody: Color,
+    /** Label and body text on the lilac (study) tint: quiz card, stat tile. */
+    val studyStrong: Color,
+    val studyBody: Color,
+    /** Title / body on warm tints: Pro tip card, wrong-answer feedback. */
+    val warmTitle: Color,
+    val warmBody: Color,
+    /** Streak stat value on the amber tint. */
+    val streakStrong: Color,
+    /** Lock icon on locked lesson rows. */
+    val lockedIcon: Color,
+    /** Outline button on the dark prompt card. */
+    val promptOutline: Color,
     /** Shadow colour for the floating nav and FAB (ink at full alpha; alpha applied at use). */
     val shadow: Color,
 )
@@ -73,6 +87,14 @@ val LightAppColors = AppColors(
     promptCard = Color(0xFF14161A),
     onPromptCard = Color(0xFFF2F1EC),
     promptLabel = Color(0xFF9FD4CD),
+    earnBody = Color(0xFF134E4A),
+    studyStrong = Color(0xFF4A3699),
+    studyBody = Color(0xFF3F3A55),
+    warmTitle = Color(0xFF7C2D12),
+    warmBody = Color(0xFF78350F),
+    streakStrong = Color(0xFF92400E),
+    lockedIcon = Color(0xFF6F6C65),
+    promptOutline = Color(0xFF3A3C42),
     shadow = Color(0xFF14161A),
 )
 
@@ -93,5 +115,22 @@ fun AppColors.pillarInk(pillarId: String): Color = when (pillarId) {
     "study" -> studyInk
     "pro" -> proInk
     "daily" -> dailyInk
+    else -> inkSoft
+}
+
+/** Strong text on a pillar tint (labels, counts). */
+fun AppColors.pillarStrong(pillarId: String): Color = when (pillarId) {
+    "earn" -> primaryDark
+    "study" -> studyStrong
+    "pro" -> warmTitle
+    "daily" -> dailyInk
+    else -> ink
+}
+
+/** Body text on a pillar tint. */
+fun AppColors.pillarBody(pillarId: String): Color = when (pillarId) {
+    "earn" -> earnBody
+    "study" -> studyBody
+    "pro" -> warmBody
     else -> inkSoft
 }

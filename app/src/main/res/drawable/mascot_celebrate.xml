@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Celebrating mascot + confetti from docs/design/Done.dc.html. Illustration asset: colours are fixed. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="150dp"
+    android:viewportWidth="220"
+    android:viewportHeight="150">
+        <path android:fillColor="#FFF59E0B" android:pathData="M25,40a5,5 0,1 0,10,0a5,5 0,1 0,-10,0z" />
+        <group android:rotation="20" android:pivotX="185" android:pivotY="35">
+    <path android:fillColor="#FF5B45C2" android:pathData="M182,30h6a2,2 0,0 1,2,2v6a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2v-6a2,2 0,0 1,2,-2z" />
+        </group>
+        <path android:fillColor="#FF0F766E" android:pathData="M192,96a4,4 0,1 0,8,0a4,4 0,1 0,-8,0z" />
+        <group android:rotation="-15" android:pivotX="22" android:pivotY="100">
+    <path android:fillColor="#FFF9B9A5" android:pathData="M20,96h5a2,2 0,0 1,2,2v5a2,2 0,0 1,-2,2h-5a2,2 0,0 1,-2,-2v-5a2,2 0,0 1,2,-2z" />
+        </group>
+        <path android:fillColor="#FF1D5FA8" android:pathData="M56.5,16a3.5,3.5 0,1 0,7.0,0a3.5,3.5 0,1 0,-7.0,0z" />
+        <path android:fillColor="#FFF59E0B" android:pathData="M156.5,12a3.5,3.5 0,1 0,7.0,0a3.5,3.5 0,1 0,-7.0,0z" />
+    <group android:translateX="60" android:translateY="6" android:scaleX="0.8" android:scaleY="0.8">
+        <path android:pathData="M75,18L75,36" android:strokeColor="#FF0B4F4A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:fillColor="#FFF59E0B" android:pathData="M67,13a8,8 0,1 0,16,0a8,8 0,1 0,-16,0z" />
+        <group android:rotation="-30" android:pivotX="2" android:pivotY="60">
+    <path android:fillColor="#FF0B4F4A" android:pathData="M2,40h0a8,8 0,0 1,8,8v24a8,8 0,0 1,-8,8h-0a8,8 0,0 1,-8,-8v-24a8,8 0,0 1,8,-8z" />
+        </group>
+        <group android:rotation="30" android:pivotX="148" android:pivotY="60">
+    <path android:fillColor="#FF0B4F4A" android:pathData="M148,40h0a8,8 0,0 1,8,8v24a8,8 0,0 1,-8,8h-0a8,8 0,0 1,-8,-8v-24a8,8 0,0 1,8,-8z" />
+        </group>
+        <path android:fillColor="#FF0F766E" android:pathData="M56,36h38a36,36 0,0 1,36,36v20a36,36 0,0 1,-36,36h-38a36,36 0,0 1,-36,-36v-20a36,36 0,0 1,36,-36z" />
+        <path android:fillColor="#FFE9F6F3" android:pathData="M56,54h38a22,22 0,0 1,22,22v12a22,22 0,0 1,-22,22h-38a22,22 0,0 1,-22,-22v-12a22,22 0,0 1,22,-22z" />
+        <path android:pathData="M51,80q7,-9 14,0M85,80q7,-9 14,0" android:strokeColor="#FF14161A" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:fillColor="#FFF9B9A5" android:pathData="M41,92a5,5 0,1 0,10,0a5,5 0,1 0,-10,0z" />
+        <path android:fillColor="#FFF9B9A5" android:pathData="M99,92a5,5 0,1 0,10,0a5,5 0,1 0,-10,0z" />
+        <path android:fillColor="#FF14161A" android:pathData="M62,90q13,14 26,0z" />
+        <path android:fillColor="#FF0B4F4A" android:pathData="M63,128h24a18,18 0,0 1,18,18v4a18,18 0,0 1,-18,18h-24a18,18 0,0 1,-18,-18v-4a18,18 0,0 1,18,-18z" />
+    </group>
+</vector>
