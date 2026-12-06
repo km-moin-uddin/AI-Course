@@ -17,6 +17,10 @@ data class AppColors(
     val inkSoft: Color,
     val muted: Color,
     val divider: Color,
+    /** Unselected radio/check ring (Goal cards). */
+    val outlineStrong: Color,
+    /** Inactive page dot. */
+    val dotInactive: Color,
     val primary: Color,
     val primaryDark: Color,
     val onPrimary: Color,
@@ -48,6 +52,8 @@ val LightAppColors = AppColors(
     inkSoft = Color(0xFF45484E),
     muted = Color(0xFF5B5F66),
     divider = Color(0xFFE1DFD8),
+    outlineStrong = Color(0xFFB9B6AE),
+    dotInactive = Color(0xFFD5D3CC),
     primary = Color(0xFF0F766E),
     primaryDark = Color(0xFF0B4F4A),
     onPrimary = Color(0xFFFFFFFF),
@@ -71,3 +77,21 @@ val LightAppColors = AppColors(
 )
 
 val LocalAppColors = staticCompositionLocalOf { LightAppColors }
+
+/** Pillar tint (background) for a pillar id from catalog.json. */
+fun AppColors.pillarTint(pillarId: String): Color = when (pillarId) {
+    "earn" -> earnTint
+    "study" -> studyTint
+    "pro" -> proTint
+    "daily" -> dailyTint
+    else -> surfaceMuted
+}
+
+/** Pillar ink (icon/text) for a pillar id from catalog.json. */
+fun AppColors.pillarInk(pillarId: String): Color = when (pillarId) {
+    "earn" -> earnInk
+    "study" -> studyInk
+    "pro" -> proInk
+    "daily" -> dailyInk
+    else -> inkSoft
+}

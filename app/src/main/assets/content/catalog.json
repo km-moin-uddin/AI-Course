@@ -9,7 +9,7 @@
   "tracks": [
     {
       "id": "earn.basics", "pillar": "earn", "order": 1, "isFree": true,
-      "interests": ["freelance", "video", "design", "writing", "marketing", "smallBusiness"],
+      "interests": ["freelance", "video", "design", "writing", "marketing", "business"],
       "lessons": [
         { "id": "earn.basics.01", "minutes": 5, "level": "beginner" },
         { "id": "earn.basics.02", "minutes": 6, "level": "beginner" },

@@ -69,6 +69,13 @@ class ContentValidatorTest {
         assertTrue(report.errors.any { "honesty" in it })
     }
 
+    @Test
+    fun unknownInterestInCatalogIsAnError() {
+        val catalog = real.read("catalog.json")!!.replace("\"business\"", "\"cooking\"")
+        val report = ContentValidator(MapContentSource(mapOf("catalog.json" to catalog), base = real)).validate()
+        assertTrue(report.errors.any { "unknown interest 'cooking'" in it })
+    }
+
     private fun validateWithLesson(json: String): ContentValidator.Report {
         val source = MapContentSource(mapOf("en/lessons/earn.basics.01.json" to json), base = real)
         return ContentValidator(source).validate()

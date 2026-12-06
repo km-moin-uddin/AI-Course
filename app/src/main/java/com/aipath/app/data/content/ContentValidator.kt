@@ -66,6 +66,9 @@ class ContentValidator(private val source: ContentSource) {
         for (track in catalog.tracks) {
             if (track.pillar !in pillarIds) errors += "catalog.json: track '${track.id}' has unknown pillar '${track.pillar}'"
             if (track.lessons.isEmpty()) errors += "catalog.json: track '${track.id}' has no lessons"
+            (track.interests - InterestIds.all.toSet()).forEach {
+                errors += "catalog.json: track '${track.id}' has unknown interest '$it'"
+            }
             track.lessons.filter { it.minutes <= 0 }.forEach {
                 errors += "catalog.json: lesson '${it.id}' has minutes ${it.minutes}"
             }

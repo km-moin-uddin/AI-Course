@@ -167,6 +167,14 @@ data class Features(
     val premium: Boolean,
 )
 
+/** Interest ids shown as chips on the Interests screen and used in catalog.json `interests`. */
+object InterestIds {
+    val all = listOf(
+        "video", "design", "writing", "freelance", "marketing", "web",
+        "business", "study", "english", "teaching", "office", "safety",
+    )
+}
+
 object FreeToolKinds {
     val all = setOf("text", "design", "video", "other")
 }

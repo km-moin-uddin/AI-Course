@@ -41,4 +41,48 @@
     <string name="action_go_home">হোমে ফিরুন</string>
     <string name="action_open_settings">সেটিংস</string>
     <string name="action_open_premium">প্রিমিয়াম দেখুন</string>
+
+    <!-- Language toggle labels: same in every locale -->
+    <string name="lang_bn" translatable="false">বাংলা</string>
+    <string name="lang_en" translatable="false">EN</string>
+
+    <!-- Common -->
+    <string name="step_of">%1$s/%2$s</string>
+    <string name="cd_selected">বেছে নেওয়া হয়েছে</string>
+    <string name="cd_language">ভাষা</string>
+
+    <!-- Welcome (4.1) -->
+    <string name="welcome_title">AI দিয়ে শিখুন,\nআয় করুন, এগিয়ে যান</string>
+    <string name="welcome_body">বাংলায়, ছোট ছোট লেসনে। শুরু করতে কোনো টাকা লাগবে না।</string>
+    <string name="welcome_caption">দিনে মাত্র ৭ মিনিট</string>
+
+    <!-- Goal (4.2) -->
+    <string name="goal_title">আপনি AI দিয়ে কী করতে চান?</string>
+    <string name="goal_body">আপনার লক্ষ্য অনুযায়ী শেখার পথ সাজিয়ে দেব। পরে যেকোনো সময় বদলানো যাবে।</string>
+
+    <!-- Interests (4.3) -->
+    <string name="interests_title">কোন বিষয়ে আগ্রহী?</string>
+    <string name="interests_caption">যতগুলো খুশি বেছে নিন</string>
+    <string name="interests_time_title">দিনে কতক্ষণ শিখবেন?</string>
+    <string name="minutes_light">মিনিট · হালকা</string>
+    <string name="minutes_regular">মিনিট · নিয়মিত</string>
+    <string name="minutes_serious">মিনিট · সিরিয়াস</string>
+    <string name="reminder_note">প্রতিদিন সন্ধ্যা ৮টায় মনে করিয়ে দেব। সেটিংসে বদলানো যাবে।</string>
+    <string name="interest_video">ভিডিও এডিটিং</string>
+    <string name="interest_design">গ্রাফিক ডিজাইন</string>
+    <string name="interest_writing">লেখালেখি</string>
+    <string name="interest_freelance">ফ্রিল্যান্সিং</string>
+    <string name="interest_marketing">ডিজিটাল মার্কেটিং</string>
+    <string name="interest_web">ওয়েবসাইট</string>
+    <string name="interest_business">ছোট ব্যবসা</string>
+    <string name="interest_study">পড়াশোনা</string>
+    <string name="interest_english">ইংরেজি</string>
+    <string name="interest_teaching">শিক্ষকতা</string>
+    <string name="interest_office">অফিসের কাজ</string>
+    <string name="interest_safety">অনলাইন নিরাপত্তা</string>
+
+    <!-- Notification permission (Android 13+) -->
+    <string name="notif_permission_reason">প্রতিদিনের রিমাইন্ডার পাঠাতে নোটিফিকেশনের অনুমতি দরকার।</string>
+    <string name="notif_permission_allow">অনুমতি দিন</string>
+    <string name="notif_permission_later">এখন না</string>
 </resources>

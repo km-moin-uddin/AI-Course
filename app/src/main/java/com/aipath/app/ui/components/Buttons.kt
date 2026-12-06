@@ -38,6 +38,7 @@ fun PillButton(
     modifier: Modifier = Modifier,
     style: PillButtonStyle = PillButtonStyle.Primary,
     showArrow: Boolean = false,
+    large: Boolean = false,
 ) {
     val colors = AppTheme.colors
     val (container, content) = when (style) {
@@ -48,7 +49,7 @@ fun PillButton(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = AppTheme.spacing.buttonHeight)
+            .defaultMinSize(minHeight = if (large) 58.dp else AppTheme.spacing.buttonHeight)
             .clip(AppTheme.shapes.pill)
             .background(container)
             .clickable(role = Role.Button, onClick = onClick)
@@ -58,7 +59,7 @@ fun PillButton(
     ) {
         Text(
             text = text,
-            style = AppTheme.type.label,
+            style = if (large) AppTheme.type.title else AppTheme.type.label,
             color = content,
             textAlign = TextAlign.Center,
         )
