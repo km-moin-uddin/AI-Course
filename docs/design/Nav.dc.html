@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>নেভিগেশন বার</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav style="width: 358px; height: 64px; display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif; color: #14161A">
+  <div style="flex: 1; height: 64px; box-sizing: border-box; padding: 8px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 10px 28px rgba(20,22,26,0.12); display: flex; align-items: center; justify-content: space-between">
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+      <a href="Home.dc.html" style="height: 48px; padding: 0 16px; border-radius: 999px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        হোম
+      </a>
+    </sc-if>
+    <sc-if value="{{notHome}}" hint-placeholder-val="{{false}}">
+      <a href="Home.dc.html" aria-label="হোম" style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F1; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45484E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+    </sc-if>
+
+    <sc-if value="{{isLearn}}" hint-placeholder-val="{{false}}">
+      <a href="Path.dc.html" style="height: 48px; padding: 0 16px; border-radius: 999px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v13c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 7v13"/></svg>
+        শিখুন
+      </a>
+    </sc-if>
+    <sc-if value="{{notLearn}}" hint-placeholder-val="{{true}}">
+      <a href="Path.dc.html" aria-label="শিখুন" style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F1; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45484E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v13c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 7v13"/></svg>
+      </a>
+    </sc-if>
+
+    <sc-if value="{{isPrompts}}" hint-placeholder-val="{{false}}">
+      <a href="Prompts.dc.html" style="height: 48px; padding: 0 16px; border-radius: 999px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        প্রম্পট
+      </a>
+    </sc-if>
+    <sc-if value="{{notPrompts}}" hint-placeholder-val="{{true}}">
+      <a href="Prompts.dc.html" aria-label="প্রম্পট" style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F1; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45484E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+      </a>
+    </sc-if>
+
+    <sc-if value="{{isProgress}}" hint-placeholder-val="{{false}}">
+      <a href="Progress.dc.html" style="height: 48px; padding: 0 16px; border-radius: 999px; background: #0F766E; color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-8"/></svg>
+        অগ্রগতি
+      </a>
+    </sc-if>
+    <sc-if value="{{notProgress}}" hint-placeholder-val="{{true}}">
+      <a href="Progress.dc.html" aria-label="অগ্রগতি" style="width: 48px; height: 48px; border-radius: 50%; background: #F3F4F1; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45484E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-8"/></svg>
+      </a>
+    </sc-if>
+  </div>
+  <a href="Mentor.dc.html" aria-label="AI মেন্টর" style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background: #14161A; box-shadow: 0 10px 28px rgba(20,22,26,0.22); display: flex; align-items: center; justify-content: center">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z" fill="#FFFFFF"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" fill="#F59E0B"/></svg>
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","learn","prompts","progress"],"default":"home"},"$preview":{"width":358,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    return {
+      isHome: a === 'home', notHome: a !== 'home',
+      isLearn: a === 'learn', notLearn: a !== 'learn',
+      isPrompts: a === 'prompts', notPrompts: a !== 'prompts',
+      isProgress: a === 'progress', notProgress: a !== 'progress',
+    };
+  }
+}
+</script>
+</body>
+</html>
