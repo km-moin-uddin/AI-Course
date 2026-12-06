@@ -1,0 +1,6 @@
+[
+  { "id": "earn", "name": "Earn with AI", "goalTitle": "Earn with AI", "goalSubtitle": "Freelancing, content, small services" },
+  { "id": "study", "name": "AI for students", "goalTitle": "Study better", "goalSubtitle": "Notes, assignments, exam prep" },
+  { "id": "pro", "name": "AI at work", "goalTitle": "Grow in my profession", "goalSubtitle": "Teachers, shop owners, office staff and more" },
+  { "id": "daily", "name": "Everyday AI", "goalTitle": "AI in daily life", "goalSubtitle": "Budget, applications, travel, online safety" }
+]

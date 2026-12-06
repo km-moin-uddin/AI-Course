@@ -1,0 +1,25 @@
+{
+  "id": "study.smart.01",
+  "schema": 1,
+  "title": "Understanding hard topics in simple words",
+  "summary": "Understand a topic with AI",
+  "goal": "You will learn to have AI explain a hard topic in simple words and then check it yourself.",
+  "steps": [
+    {
+      "title": "Ask, then check",
+      "body": "Ask AI to explain the topic simply with an example and to quiz you at the end. Compare the answer with your book or teacher."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What do you do after reading AI's explanation?",
+      "options": [
+        "Check it against my book or teacher",
+        "Memorise exactly what it wrote"
+      ],
+      "answer": 0,
+      "explain": "AI can make mistakes. Checking with your book or teacher lowers the risk of learning something wrong."
+    }
+  ],
+  "isDraft": true
+}

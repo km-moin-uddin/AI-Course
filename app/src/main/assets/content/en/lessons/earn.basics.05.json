@@ -1,0 +1,26 @@
+{
+  "id": "earn.basics.05",
+  "schema": 1,
+  "title": "Building your profile and portfolio",
+  "summary": "Set up your profile and portfolio",
+  "goal": "You will learn to build a simple profile and portfolio from your sample work.",
+  "steps": [
+    {
+      "title": "Pick your best 3",
+      "body": "From the samples you made in the last lesson, keep the best 3. Under each, write one line: who it was for and what problem it solves."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is best to put in a portfolio?",
+      "options": [
+        "Every piece of work you have",
+        "A few good pieces, each with a short explanation"
+      ],
+      "answer": 1,
+      "explain": "A few good pieces help a client see quickly what you can do."
+    }
+  ],
+  "nextLessonId": "earn.basics.06",
+  "isDraft": true
+}

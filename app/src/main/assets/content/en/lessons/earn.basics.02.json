@@ -1,0 +1,26 @@
+{
+  "id": "earn.basics.02",
+  "schema": 1,
+  "title": "5 rules for writing good prompts",
+  "summary": "Write clear prompts",
+  "goal": "You will learn to give AI clear instructions so the first answer is already useful.",
+  "steps": [
+    {
+      "title": "Give context",
+      "body": "Say who you are, who it is for, and what kind of answer you want (length, language, style)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which prompt is more likely to get a good answer?",
+      "options": [
+        "\"Write a post\"",
+        "\"Write a 3-line Facebook post about an Eid offer for a clothing shop, in simple English\""
+      ],
+      "answer": 1,
+      "explain": "When you state the task, the reader, the length and the language, AI can give you what you need."
+    }
+  ],
+  "nextLessonId": "earn.basics.03",
+  "isDraft": true
+}

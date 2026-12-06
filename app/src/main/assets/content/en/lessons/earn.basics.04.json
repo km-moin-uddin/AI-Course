@@ -1,0 +1,137 @@
+{
+  "id": "earn.basics.04",
+  "schema": 1,
+  "title": "Build Your First Freelance Service with Free AI",
+  "summary": "You will make an offer and a sample",
+  "goal": "By the end of this lesson you will pick one small service you can sell, make a sample of it with AI, and write your first offer.",
+  "why": "Many people spend months learning AI tools and never earn anything. Clients don't buy tools; they buy results. Nobody pays for \"I can use ChatGPT\". People do pay for \"I'll make 7 posts a week for your page\".",
+  "steps": [
+    {
+      "title": "List what you already have",
+      "body": "Your skills, the languages you speak, topics you like, and how many hours a day you can give."
+    },
+    {
+      "title": "Get 5 ideas from AI",
+      "body": "Copy the prompt below into any free AI chatbot. Replace the brackets with your own details."
+    },
+    {
+      "title": "Pick one",
+      "body": "Test it with three questions: Will someone pay for this? Can I do it well? Can I deliver within three days?"
+    },
+    {
+      "title": "Make 3 samples",
+      "body": "They can be for an imaginary business. These become your first portfolio."
+    },
+    {
+      "title": "Write your offer",
+      "body": "What you deliver, how fast, and at what price, in three lines."
+    },
+    {
+      "title": "Reach your first 5 people",
+      "body": "Local shops you know, Facebook pages in your area, or a marketplace."
+    }
+  ],
+  "promptStep": 1,
+  "prompt": "I live in [your country]. My skills: [your skills]. I can work [2] hours a day. Suggest 5 small online services I could sell using AI tools. For each one, tell me who would buy it, how long one order would take, and which free tools I would need.",
+  "freePath": {
+    "tools": [
+      {
+        "kind": "text",
+        "label": "Writing",
+        "names": "Free versions of ChatGPT, Gemini or Claude"
+      },
+      {
+        "kind": "design",
+        "label": "Design",
+        "names": "Canva free"
+      },
+      {
+        "kind": "video",
+        "label": "Video",
+        "names": "CapCut free"
+      }
+    ],
+    "limits": "Daily message caps and some advanced features are locked. Keep tasks small and write clear prompts."
+  },
+  "paidPath": {
+    "adds": "Longer tasks, more messages, better images and video, faster replies.",
+    "whenToBuy": "After your first 2–3 paid orders, when your income already covers the tool. Not before.",
+    "priceNote": "Prices differ by tool and change often. Check the tool's own website before you buy."
+  },
+  "proTips": [
+    "The more specific the service, the easier it sells. Not \"social media management\", but \"7 posts a week for a clothing shop\".",
+    "Never deliver AI text as-is. Read it, fix it, and add your own touch.",
+    "Save prompts that work in one notebook. Your next order will take half the time.",
+    "Deliver before the deadline, then ask the client for a review."
+  ],
+  "example": {
+    "isIllustrative": true,
+    "body": "Rakib is a college student in Chittagong. He could only use Canva on his phone. Using the prompt, he chose \"Facebook posts for small shops\". He made three sample posts for a local clothing shop and showed them to the owner. The owner agreed to a monthly deal for 7 posts a week. Rakib did all of it with free tools."
+  },
+  "practice": [
+    "I generated 5 service ideas with the prompt",
+    "I tested them with the three questions and picked one",
+    "I made at least 1 sample",
+    "I wrote a three-line offer"
+  ],
+  "quiz": [
+    {
+      "q": "What does a client actually buy?",
+      "hint": "Think about what a client wants to see before paying.",
+      "options": [
+        "AI tools",
+        "Results",
+        "Certificates"
+      ],
+      "answer": 1,
+      "explain": "Clients want their problem solved; which tool you use matters little to them.",
+      "wrongExplain": "Not tools or certificates: clients look at whether the work solves their problem."
+    },
+    {
+      "q": "Which is the better service name?",
+      "hint": "The one a client understands at a glance.",
+      "options": [
+        "\"I do all kinds of design\"",
+        "\"12 menu posts a month for restaurants\""
+      ],
+      "answer": 1,
+      "explain": "A specific service is easy for clients to understand and trust: who, what and how much are all in the name.",
+      "wrongExplain": "\"All kinds\" doesn't tell the client what they will get. Be specific."
+    },
+    {
+      "q": "When should you buy a paid AI tool?",
+      "hint": "Where will the money for it come from?",
+      "options": [
+        "On the first day of learning",
+        "After a few paid orders"
+      ],
+      "answer": 1,
+      "explain": "Start earning with free tools, then upgrade from that income.",
+      "wrongExplain": "Spending at the start adds risk. Your first work can be done with free tools."
+    },
+    {
+      "q": "What do you do with AI text before sending it to a client?",
+      "hint": "Is AI always right?",
+      "options": [
+        "Send it as-is",
+        "Read it, fix errors, make it my own"
+      ],
+      "answer": 1,
+      "explain": "AI can be wrong, and your own touch raises the quality of the work.",
+      "wrongExplain": "Sending it as-is can leave mistakes, and the work won't feel like yours."
+    }
+  ],
+  "outcomes": [
+    "1 service chosen",
+    "1 sample made",
+    "A three-line first offer"
+  ],
+  "doneMessage": "Great! You've laid the first foundation for earning.",
+  "earningLink": "You now have one service, one sample and one offer. Next lesson: setting up your profile and portfolio. After that: how to price your work.",
+  "nextLessonId": "earn.basics.05",
+  "honesty": [
+    "Income is not guaranteed. It depends on your effort, the quality of your work and your patience.",
+    "Never put a client's private or business data into AI without permission.",
+    "Do not use copyrighted images, logos or text that belong to others."
+  ]
+}
