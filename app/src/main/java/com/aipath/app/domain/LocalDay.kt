@@ -21,8 +21,28 @@ value class LocalDay(val epochDay: Long) : Comparable<LocalDay> {
     /** Saturday of the week this day is in. */
     fun weekStartSaturday(): LocalDay = minus(dayOfWeekFromSaturday)
 
+    /** Calendar year, month (1–12) and day of month. */
+    val year: Int get() = civil()[0]
+    val month: Int get() = civil()[1]
+    val dayOfMonth: Int get() = civil()[2]
+
     /** ISO date, e.g. "2026-12-06". */
     fun toIsoString(): String {
+        val (year, month, day) = civil()
+        // Locale.ROOT: these strings are database keys and must never use Bangla digits.
+        return String.format(Locale.ROOT, "%04d-%02d-%02d", year, month, day)
+    }
+
+    /** First day of this day's month. */
+    fun firstOfMonth(): LocalDay = minus(dayOfMonth - 1)
+
+    /** Last day of this day's month. */
+    fun lastOfMonth(): LocalDay {
+        val (y, m, _) = civil()
+        return if (m == 12) of(y + 1, 1, 1) - 1 else of(y, m + 1, 1) - 1
+    }
+
+    private fun civil(): IntArray {
         // Civil-from-days (H. Hinnant), valid for the proleptic Gregorian calendar.
         val z = epochDay + 719_468
         val era = Math.floorDiv(z, 146_097L)
@@ -33,8 +53,7 @@ value class LocalDay(val epochDay: Long) : Comparable<LocalDay> {
         val day = doy - (153 * mp + 2) / 5 + 1
         val month = if (mp < 10) mp + 3 else mp - 9
         val year = yoe + era * 400 + if (month <= 2) 1 else 0
-        // Locale.ROOT: these strings are database keys and must never use Bangla digits.
-        return String.format(Locale.ROOT, "%04d-%02d-%02d", year, month, day)
+        return intArrayOf(year.toInt(), month.toInt(), day.toInt())
     }
 
     override fun toString(): String = toIsoString()

@@ -29,8 +29,3 @@ sealed interface Route {
     @Serializable data object Premium : Route
     @Serializable data object Settings : Route
 }
-
-/** Placeholder id for the Home button until the continue card is built (M5). */
-object DemoIds {
-    const val FIRST_LESSON = "earn.basics.01"
-}

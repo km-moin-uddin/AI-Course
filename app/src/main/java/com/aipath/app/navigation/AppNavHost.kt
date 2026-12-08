@@ -75,7 +75,9 @@ fun AppNavHost(
             }
             composable<Route.Home> {
                 HomeScreen(
-                    onContinueLesson = { navController.navigate(Route.Lesson(DemoIds.FIRST_LESSON)) },
+                    onOpenLesson = { lessonId -> navController.navigate(Route.Lesson(lessonId)) },
+                    onOpenTrack = { trackId -> navController.navigate(Route.Path(trackId)) },
+                    onSeeAll = { navController.navigateToTab(TopTab.Learn) },
                     onOpenSettings = { navController.navigate(Route.Settings) },
                 )
             }

@@ -176,4 +176,57 @@
     <string name="done_back_to_path">শেখার পথে ফিরুন</string>
     <string name="action_share">শেয়ার করুন</string>
     <string name="share_text">আমি AI পথ অ্যাপে আজ \'%1$s\' শেষ করলাম।</string>
+
+    <!-- Home (4.4) -->
+    <string name="greeting_morning">শুভ সকাল,</string>
+    <string name="greeting_noon">শুভ দুপুর,</string>
+    <string name="greeting_afternoon">শুভ বিকেল,</string>
+    <string name="greeting_evening">শুভ সন্ধ্যা,</string>
+    <string name="greeting_night">শুভ রাত্রি,</string>
+    <string name="home_default_name">আপনি</string>
+    <string name="cd_reminders">রিমাইন্ডার সেটিংস</string>
+    <string name="home_streak">%1$s দিনের স্ট্রিক</string>
+    <string name="home_today_goal">আজ %1$s/%2$s লেসন</string>
+    <string name="day_sat">শনি</string>
+    <string name="day_sun">রবি</string>
+    <string name="day_mon">সোম</string>
+    <string name="day_tue">মঙ্গল</string>
+    <string name="day_wed">বুধ</string>
+    <string name="day_thu">বৃহস্পতি</string>
+    <string name="day_fri">শুক্র</string>
+    <string name="day_today">আজ</string>
+    <string name="cd_day" translatable="false">%1$s, %2$s</string>
+    <string name="cd_day_learned">শেখা হয়েছে</string>
+    <string name="cd_day_not_learned">শেখা হয়নি</string>
+    <string name="home_continue_label">চালিয়ে যান · %1$s</string>
+    <string name="home_all_done_title">এই পিলারের সব লেসন শেষ!</string>
+    <string name="home_all_done_body">অন্য পিলারগুলো ঘুরে দেখুন।</string>
+    <string name="home_pillars">শেখার পিলার</string>
+    <string name="home_see_all">সব দেখুন</string>
+    <string name="home_track_count">%1$sটি ট্র্যাক</string>
+
+    <!-- Progress (4.11) -->
+    <string name="progress_week">সপ্তাহ</string>
+    <string name="progress_month">মাস</string>
+    <string name="progress_total_xp">মোট XP</string>
+    <string name="progress_this_week">এই সপ্তাহে</string>
+    <string name="progress_this_month">এই মাসে</string>
+    <string name="progress_lessons_value">%1$sটি</string>
+    <string name="progress_lessons_done">লেসন শেষ</string>
+    <string name="progress_chart_day">প্রতিদিন শেখার সময়</string>
+    <string name="progress_chart_week">প্রতি সপ্তাহে শেখার সময়</string>
+    <string name="progress_chart_unit">মিনিটে</string>
+    <string name="progress_range" translatable="false">%1$s–%2$s</string>
+    <string name="progress_zero" translatable="false">–</string>
+    <string name="cd_chart_bar">%1$s: %2$s মিনিট</string>
+    <string name="progress_by_pillar">পিলার অনুযায়ী</string>
+    <string name="progress_pillar_lessons">%1$s/%2$s লেসন</string>
+    <string name="progress_no_pillar">এখনো কোনো লেসন শুরু করেননি।</string>
+    <string name="progress_badges">ব্যাজ</string>
+    <string name="progress_no_badges">প্রথম লেসন শেষ করলেই প্রথম ব্যাজ পাবেন।</string>
+    <string name="badge_first_lesson">প্রথম লেসন</string>
+    <string name="badge_streak">%1$s দিনের স্ট্রিক</string>
+    <string name="badge_first_prompt">প্রথম প্রম্পট</string>
+    <string name="badge_first_offer">প্রথম অফার লেখা</string>
+    <string name="badge_track_done">ট্র্যাক সম্পন্ন</string>
 </resources>

@@ -166,4 +166,54 @@
     <string name="done_back_to_path">Back to the path</string>
     <string name="action_share">Share</string>
     <string name="share_text">I finished \'%1$s\' today on the AI Path app.</string>
+
+    <!-- Home (4.4) -->
+    <string name="greeting_morning">Good morning,</string>
+    <string name="greeting_noon">Good afternoon,</string>
+    <string name="greeting_afternoon">Good afternoon,</string>
+    <string name="greeting_evening">Good evening,</string>
+    <string name="greeting_night">Hello,</string>
+    <string name="home_default_name">there</string>
+    <string name="cd_reminders">Reminder settings</string>
+    <string name="home_streak">%1$s-day streak</string>
+    <string name="home_today_goal">Today %1$s/%2$s lessons</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_today">Today</string>
+    <string name="cd_day_learned">learned</string>
+    <string name="cd_day_not_learned">not learned</string>
+    <string name="home_continue_label">Continue · %1$s</string>
+    <string name="home_all_done_title">You finished every lesson here!</string>
+    <string name="home_all_done_body">Have a look at the other pillars.</string>
+    <string name="home_pillars">Learning pillars</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_track_count">%1$s tracks</string>
+
+    <!-- Progress (4.11) -->
+    <string name="progress_week">Week</string>
+    <string name="progress_month">Month</string>
+    <string name="progress_total_xp">Total XP</string>
+    <string name="progress_this_week">This week</string>
+    <string name="progress_this_month">This month</string>
+    <string name="progress_lessons_value">%1$s</string>
+    <string name="progress_lessons_done">Lessons done</string>
+    <string name="progress_chart_day">Learning time per day</string>
+    <string name="progress_chart_week">Learning time per week</string>
+    <string name="progress_chart_unit">in minutes</string>
+    <string name="cd_chart_bar">%1$s: %2$s minutes</string>
+    <string name="progress_by_pillar">By pillar</string>
+    <string name="progress_pillar_lessons">%1$s/%2$s lessons</string>
+    <string name="progress_no_pillar">You have not started a lesson yet.</string>
+    <string name="progress_badges">Badges</string>
+    <string name="progress_no_badges">Finish your first lesson to earn your first badge.</string>
+    <string name="badge_first_lesson">First lesson</string>
+    <string name="badge_streak">%1$s-day streak</string>
+    <string name="badge_first_prompt">First prompt</string>
+    <string name="badge_first_offer">First offer written</string>
+    <string name="badge_track_done">Track complete</string>
 </resources>
