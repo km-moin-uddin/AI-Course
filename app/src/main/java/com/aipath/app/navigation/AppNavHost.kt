@@ -2,6 +2,9 @@ package com.aipath.app.navigation
 
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -128,7 +131,15 @@ fun AppNavHost(
             }
             composable<Route.Prompts> { PromptsScreen() }
             composable<Route.Progress> { ProgressScreen() }
-            composable<Route.Mentor> { MentorScreen(onBack = { navController.popBackStack() }) }
+            // Grows out of the AI Mentor button (bottom right) and shrinks back into it.
+            composable<Route.Mentor>(
+                enterTransition = {
+                    scaleIn(tween(260), initialScale = 0.85f, transformOrigin = MentorOrigin) + fadeIn(tween(260))
+                },
+                popExitTransition = {
+                    scaleOut(tween(220), targetScale = 0.85f, transformOrigin = MentorOrigin) + fadeOut(tween(220))
+                },
+            ) { MentorScreen(onBack = { navController.popBackStack() }) }
             composable<Route.Premium> { PremiumScreen(onBack = { navController.popBackStack() }) }
             composable<Route.Settings> {
                 SettingsScreen(
@@ -179,3 +190,6 @@ private fun NavHostController.navigateToTab(tab: TopTab) {
         restoreState = true
     }
 }
+
+/** Where the AI Mentor FAB sits on screen, as a fraction of the screen size. */
+private val MentorOrigin = TransformOrigin(pivotFractionX = 0.9f, pivotFractionY = 0.95f)

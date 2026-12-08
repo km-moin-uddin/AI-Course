@@ -79,6 +79,8 @@
     <string name="interest_english">ইংরেজি</string>
     <string name="interest_teaching">শিক্ষকতা</string>
     <string name="interest_office">অফিসের কাজ</string>
+    <string name="interest_other">অন্যান্য</string>
+    <string name="interest_other_hint">আপনার পেশা বা আগ্রহ লিখুন</string>
     <string name="interest_safety">অনলাইন নিরাপত্তা</string>
 
     <!-- Notification permission (Android 13+) -->

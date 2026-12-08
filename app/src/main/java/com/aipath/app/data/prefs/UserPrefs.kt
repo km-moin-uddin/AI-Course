@@ -21,6 +21,8 @@ data class UserPrefs(
     val name: String = "",
     /** Track last opened on the Path screen; the Learn tab reopens it (BUILD_SPEC.md 8.5). */
     val lastTrackId: String? = null,
+    /** Free text from the "অন্যান্য" chip on Interests (profession or interest), local only. */
+    val customInterest: String = "",
 ) {
     companion object {
         const val DEFAULT_GOAL = "earn"

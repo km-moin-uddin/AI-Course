@@ -6,6 +6,23 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,7 +119,19 @@ fun InterestsScreen(
                 color = AppTheme.colors.muted,
             )
         }
-        InterestChips(selected = state.selected, onToggle = viewModel::toggle)
+        InterestChips(
+            selected = state.selected,
+            onToggle = viewModel::toggle,
+            otherSelected = state.otherSelected,
+            onToggleOther = viewModel::toggleOther,
+        )
+        AnimatedVisibility(
+            visible = state.otherSelected,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            OtherInterestField(value = state.otherText, onValueChange = viewModel::setOtherText)
+        }
         DailyTime(selectedMinutes = state.dailyMinutes, onSelect = viewModel::setDailyMinutes)
         ReminderNote()
     }
@@ -143,7 +172,12 @@ fun InterestsScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun InterestChips(selected: Set<String>, onToggle: (String, Boolean) -> Unit) {
+private fun InterestChips(
+    selected: Set<String>,
+    onToggle: (String, Boolean) -> Unit,
+    otherSelected: Boolean,
+    onToggleOther: (Boolean) -> Unit,
+) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -155,7 +189,55 @@ private fun InterestChips(selected: Set<String>, onToggle: (String, Boolean) -> 
                 onToggle = { on -> onToggle(id, on) },
             )
         }
+        ChoiceChip(
+            text = stringResource(R.string.interest_other),
+            selected = otherSelected,
+            onToggle = onToggleOther,
+        )
     }
+}
+
+/** Free-text field for the "অন্যান্য" chip: the user's own profession or interest. */
+@Composable
+private fun OtherInterestField(value: String, onValueChange: (String) -> Unit) {
+    val colors = AppTheme.colors
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    // Open the keyboard only when the chip was just turned on (empty field).
+    LaunchedEffect(Unit) { if (value.isEmpty()) focusRequester.requestFocus() }
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        singleLine = true,
+        textStyle = AppTheme.type.label.copy(fontWeight = FontWeight.Normal, color = colors.ink),
+        cursorBrush = SolidColor(colors.primary),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester),
+        decorationBox = { inner ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(colors.surface)
+                    .border(2.dp, colors.primary, RoundedCornerShape(20.dp))
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (value.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.interest_other_hint),
+                        style = AppTheme.type.label.copy(fontWeight = FontWeight.Normal),
+                        color = colors.muted,
+                    )
+                }
+                inner()
+            }
+        },
+    )
 }
 
 @Composable

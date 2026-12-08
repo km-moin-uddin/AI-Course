@@ -73,6 +73,8 @@
     <string name="interest_english">English</string>
     <string name="interest_teaching">Teaching</string>
     <string name="interest_office">Office work</string>
+    <string name="interest_other">Other</string>
+    <string name="interest_other_hint">Type your profession or interest</string>
     <string name="interest_safety">Online safety</string>
 
     <!-- Notification permission (Android 13+) -->

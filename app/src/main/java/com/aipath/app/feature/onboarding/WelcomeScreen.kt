@@ -1,5 +1,30 @@
 package com.aipath.app.feature.onboarding
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -174,26 +199,100 @@ private fun PageDots(modifier: Modifier = Modifier) {
     }
 }
 
-/** 64dp pill: teal arrow circle, label, three fading chevrons. Tap starts (swipe not needed). */
+/**
+ * 64dp swipe-to-start pill (docs/design/Main.dc.html): drag the teal arrow circle to the
+ * right to start. A tap anywhere also starts, for TalkBack and users who do not swipe.
+ */
 @Composable
 private fun StartButton(onClick: () -> Unit) {
     val colors = AppTheme.colors
-    Row(
+    val density = LocalDensity.current
+    val scope = rememberCoroutineScope()
+    val offset = remember { Animatable(0f) }
+    var maxOffset by remember { mutableFloatStateOf(0f) }
+    val progress = if (maxOffset > 0f) (offset.value / maxOffset).coerceIn(0f, 1f) else 0f
+    val knobSize = 52.dp
+    val padding = 6.dp
+
+    // Gentle hint: the chevrons drift right and back so people see they can swipe.
+    val hint = rememberInfiniteTransition(label = "swipeHint")
+    val chevronShift by hint.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "chevronShift",
+    )
+
+    fun complete() {
+        scope.launch {
+            offset.animateTo(maxOffset, tween(160))
+            onClick()
+            // Back on this screen later: the knob is home again.
+            offset.snapTo(0f)
+        }
+    }
+
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clip(AppTheme.shapes.pill)
             .background(colors.bg)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(6.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .onSizeChanged { size ->
+                maxOffset = (size.width - with(density) { (knobSize + padding * 2).toPx() }).coerceAtLeast(0f)
+            }
+            .clickable(role = Role.Button, onClick = { complete() })
+            .padding(padding),
+        contentAlignment = Alignment.CenterStart,
     ) {
+        // Teal trail behind the knob while dragging.
+        Box(
+            Modifier
+                .height(knobSize)
+                .width(with(density) { offset.value.toDp() } + knobSize)
+                .clip(AppTheme.shapes.pill)
+                .background(colors.earnTint),
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = knobSize + 12.dp)
+                .alpha(1f - progress),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.action_start),
+                style = AppTheme.type.title,
+                color = colors.ink,
+                modifier = Modifier.weight(1f),
+            )
+            Image(
+                painter = painterResource(R.drawable.ic_chevrons),
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(end = 14.dp)
+                    .offset { IntOffset((chevronShift * 6.dp.toPx()).toInt(), 0) },
+            )
+        }
         Box(
             modifier = Modifier
-                .size(52.dp)
+                .offset { IntOffset(offset.value.toInt(), 0) }
+                .size(knobSize)
                 .clip(AppTheme.shapes.circle)
-                .background(colors.primary),
+                .background(colors.primary)
+                .draggable(
+                    orientation = Orientation.Horizontal,
+                    state = rememberDraggableState { delta ->
+                        scope.launch { offset.snapTo((offset.value + delta).coerceIn(0f, maxOffset)) }
+                    },
+                    onDragStopped = {
+                        if (maxOffset > 0f && offset.value >= maxOffset * 0.6f) {
+                            complete()
+                        } else {
+                            offset.animateTo(0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+                        }
+                    },
+                ),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -203,16 +302,5 @@ private fun StartButton(onClick: () -> Unit) {
                 modifier = Modifier.size(22.dp),
             )
         }
-        Text(
-            text = stringResource(R.string.action_start),
-            style = AppTheme.type.title,
-            color = colors.ink,
-            modifier = Modifier.weight(1f),
-        )
-        Image(
-            painter = painterResource(R.drawable.ic_chevrons),
-            contentDescription = null,
-            modifier = Modifier.padding(end = 14.dp),
-        )
     }
 }
