@@ -2,6 +2,9 @@ package com.aipath.app.navigation
 
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -72,47 +75,73 @@ fun AppNavHost(
             }
             composable<Route.Home> {
                 HomeScreen(
-                    onContinueLesson = { navController.navigate(Route.Lesson(DemoIds.FIRST_LESSON)) },
+                    onOpenLesson = { lessonId -> navController.navigate(Route.Lesson(lessonId)) },
+                    onOpenTrack = { trackId -> navController.navigate(Route.Path(trackId)) },
+                    onSeeAll = { navController.navigateToTab(TopTab.Learn) },
                     onOpenSettings = { navController.navigate(Route.Settings) },
                 )
             }
-            composable<Route.Path> { entry ->
-                val route = entry.toRoute<Route.Path>()
+            composable<Route.Path> {
                 PathScreen(
-                    trackId = route.trackId,
+                    onBack = { navController.popBackStack() },
                     onOpenLesson = { lessonId -> navController.navigate(Route.Lesson(lessonId)) },
                 )
             }
             composable<Route.Lesson> { entry ->
                 val route = entry.toRoute<Route.Lesson>()
                 LessonScreen(
-                    lessonId = route.lessonId,
                     onClose = { navController.popBackStack() },
-                    onStartQuiz = { navController.navigate(Route.Quiz(route.lessonId)) },
+                    onStartQuiz = { locale -> navController.navigate(Route.Quiz(route.lessonId, locale)) },
+                    onOpenMentor = { navController.navigate(Route.Mentor) },
                 )
             }
             composable<Route.Quiz> { entry ->
                 val route = entry.toRoute<Route.Quiz>()
                 QuizScreen(
-                    lessonId = route.lessonId,
                     onClose = { navController.popBackStack() },
-                    onFinish = {
-                        navController.navigate(Route.LessonDone(route.lessonId)) {
+                    onFinished = { result, locale ->
+                        navController.navigate(
+                            Route.LessonDone(
+                                lessonId = route.lessonId,
+                                locale = locale,
+                                xp = result.xpEarned,
+                                correct = result.correct,
+                                total = result.total,
+                            ),
+                        ) {
+                            // Back from Done returns to the screen that opened the lesson (Path or Home).
                             popUpTo<Route.Lesson> { inclusive = true }
                         }
                     },
                 )
             }
-            composable<Route.LessonDone> { entry ->
-                val route = entry.toRoute<Route.LessonDone>()
+            composable<Route.LessonDone> {
                 LessonDoneScreen(
-                    lessonId = route.lessonId,
-                    onGoHome = { navController.navigateToTab(TopTab.Home) },
+                    onNextLesson = { lessonId ->
+                        navController.navigate(Route.Lesson(lessonId)) {
+                            popUpTo<Route.LessonDone> { inclusive = true }
+                        }
+                    },
+                    onBackToPath = { navController.popBackStack() },
+                    onGoHome = {
+                        // Plain pop (no saveState) so the Learn tab does not restore this Done screen.
+                        if (!navController.popBackStack<Route.Home>(inclusive = false)) {
+                            navController.navigate(Route.Home)
+                        }
+                    },
                 )
             }
             composable<Route.Prompts> { PromptsScreen() }
             composable<Route.Progress> { ProgressScreen() }
-            composable<Route.Mentor> { MentorScreen(onBack = { navController.popBackStack() }) }
+            // Grows out of the AI Mentor button (bottom right) and shrinks back into it.
+            composable<Route.Mentor>(
+                enterTransition = {
+                    scaleIn(tween(260), initialScale = 0.85f, transformOrigin = MentorOrigin) + fadeIn(tween(260))
+                },
+                popExitTransition = {
+                    scaleOut(tween(220), targetScale = 0.85f, transformOrigin = MentorOrigin) + fadeOut(tween(220))
+                },
+            ) { MentorScreen(onBack = { navController.popBackStack() }) }
             composable<Route.Premium> { PremiumScreen(onBack = { navController.popBackStack() }) }
             composable<Route.Settings> {
                 SettingsScreen(
@@ -151,8 +180,8 @@ private fun NavDestination.toTopTab(): TopTab? = when {
 private fun NavHostController.navigateToTab(tab: TopTab) {
     val route: Route = when (tab) {
         TopTab.Home -> Route.Home
-        // M4: open the last track the user opened (BUILD_SPEC.md 8.5).
-        TopTab.Learn -> Route.Path(DemoIds.FIRST_TRACK)
+        // Last opened track, else the goal pillar's first track (resolved in PathViewModel).
+        TopTab.Learn -> Route.Path()
         TopTab.Prompts -> Route.Prompts
         TopTab.Progress -> Route.Progress
     }
@@ -163,3 +192,6 @@ private fun NavHostController.navigateToTab(tab: TopTab) {
         restoreState = true
     }
 }
+
+/** Where the AI Mentor FAB sits on screen, as a fraction of the screen size. */
+private val MentorOrigin = TransformOrigin(pivotFractionX = 0.9f, pivotFractionY = 0.95f)

@@ -16,6 +16,9 @@ import javax.inject.Inject
 data class InterestsUiState(
     val selected: Set<String> = emptySet(),
     val dailyMinutes: Int = UserPrefs.DEFAULT_DAILY_MINUTES,
+    /** "অন্যান্য" chip is on and its text field is shown. */
+    val otherSelected: Boolean = false,
+    val otherText: String = "",
 )
 
 @HiltViewModel
@@ -29,7 +32,12 @@ class InterestsViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val saved = prefs.prefs.first()
-            _uiState.value = InterestsUiState(saved.interests, saved.dailyMinutes)
+            _uiState.value = InterestsUiState(
+                selected = saved.interests,
+                dailyMinutes = saved.dailyMinutes,
+                otherSelected = saved.customInterest.isNotBlank(),
+                otherText = saved.customInterest,
+            )
         }
     }
 
@@ -37,6 +45,14 @@ class InterestsViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(selected = if (on) state.selected + interestId else state.selected - interestId)
         }
+    }
+
+    fun toggleOther(on: Boolean) {
+        _uiState.update { it.copy(otherSelected = on) }
+    }
+
+    fun setOtherText(text: String) {
+        _uiState.update { it.copy(otherText = text.take(MAX_OTHER_LENGTH)) }
     }
 
     fun setDailyMinutes(minutes: Int) {
@@ -52,10 +68,15 @@ class InterestsViewModel @Inject constructor(
                     interests = state.selected,
                     dailyMinutes = state.dailyMinutes,
                     reminderEnabled = reminderEnabled,
+                    customInterest = if (state.otherSelected) state.otherText.trim() else "",
                     onboardingDone = true,
                 )
             }
             onSaved()
         }
+    }
+
+    companion object {
+        const val MAX_OTHER_LENGTH = 40
     }
 }

@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,20 +46,21 @@ fun ProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
     height: Dp = 8.dp,
+    trackColor: Color = AppTheme.colors.divider,
+    fillColor: Color = AppTheme.colors.primary,
 ) {
-    val colors = AppTheme.colors
     Box(
         modifier = modifier
             .height(height)
             .clip(AppTheme.shapes.pill)
-            .background(colors.divider),
+            .background(trackColor),
     ) {
         Box(
             Modifier
                 .fillMaxHeight()
                 .fillMaxWidth(progress.coerceIn(0f, 1f))
                 .clip(AppTheme.shapes.pill)
-                .background(colors.primary),
+                .background(fillColor),
         )
     }
 }
@@ -205,13 +207,16 @@ fun SegmentedToggle(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     groupDescription: String? = null,
+    /** Full-width variant: segments share the width equally (free/paid toggle on the Lesson). */
+    fillWidth: Boolean = false,
+    selectedContainer: Color = AppTheme.colors.ink,
 ) {
     val colors = AppTheme.colors
     Row(
         modifier = modifier
             .clip(AppTheme.shapes.pill)
             .background(colors.surface)
-            .padding(3.dp)
+            .padding(if (fillWidth) 5.dp else 3.dp)
             .selectableGroup()
             .then(
                 if (groupDescription != null) {
@@ -224,13 +229,14 @@ fun SegmentedToggle(
         options.forEachIndexed { index, label ->
             val selected = index == selectedIndex
             val container by animateColorAsState(
-                targetValue = if (selected) colors.ink else colors.surface,
+                targetValue = if (selected) selectedContainer else colors.surface,
                 animationSpec = tween(SELECT_ANIM_MS),
                 label = "segment$index",
             )
             Box(
                 modifier = Modifier
-                    .defaultMinSize(minHeight = 40.dp)
+                    .then(if (fillWidth) Modifier.weight(1f) else Modifier)
+                    .defaultMinSize(minHeight = if (fillWidth) 42.dp else 40.dp)
                     .clip(RoundedCornerShape(percent = 50))
                     .background(container)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
@@ -239,7 +245,7 @@ fun SegmentedToggle(
             ) {
                 Text(
                     text = label,
-                    style = AppTheme.type.label,
+                    style = if (fillWidth) AppTheme.type.label.copy(fontWeight = FontWeight.Bold) else AppTheme.type.label,
                     color = if (selected) colors.onPrimary else colors.inkSoft,
                 )
             }
