@@ -148,7 +148,11 @@ def main():
     time.sleep(5)
 
     def onboarding():
-        wait("শুরু করি", timeout=60)
+        # The emulator is in English; switch with the app's own toggle (also tests it).
+        wait("Let's start", timeout=60)
+        shot("00-welcome-english")
+        tap("বাংলা")
+        wait("শুরু করি", timeout=30)
         shot("01-welcome")
         tap("শুরু করি")
         wait("আপনি AI দিয়ে কী করতে চান?")
@@ -240,9 +244,10 @@ def main():
         adb("shell", "input", "keyevent", "4")
 
     def english():
-        adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "en", check=False)
-        adb("shell", "am", "force-stop", PKG)
-        adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+        tap("রিমাইন্ডার সেটিংস")
+        tap("EN")
+        wait("Settings", timeout=30)
+        adb("shell", "input", "keyevent", "4")
         wait("Learning pillars", timeout=30)
         shot("27-home-english")
 
