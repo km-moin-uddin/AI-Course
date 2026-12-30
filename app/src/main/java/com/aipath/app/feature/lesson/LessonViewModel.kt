@@ -169,6 +169,11 @@ class LessonViewModel @Inject constructor(
         }
     }
 
+    /** Prompt copied or opened in an AI app (first-prompt badge). */
+    fun onPromptUsed() {
+        viewModelScope.launch { progress.recordPromptUse() }
+    }
+
     fun addActiveTime(millis: Long) {
         viewModelScope.launch { progress.addActiveTime(lessonId, millis) }
     }

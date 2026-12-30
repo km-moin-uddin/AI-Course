@@ -62,4 +62,13 @@ interface ProgressRepository {
 
     /** "ট্র্যাক রিসেট": clears status, part and practice; earned XP and history stay. */
     suspend fun resetLessons(lessonIds: List<String>)
+
+    /** Saved prompt ids (Prompts tab bookmark). */
+    fun bookmarks(): Flow<Set<String>>
+
+    /** Saves the prompt if it is not saved, else removes it. Returns true when it is now saved. */
+    suspend fun toggleBookmark(promptId: String): Boolean
+
+    /** A prompt was copied or opened in an AI app; earns the first-prompt badge once. */
+    suspend fun recordPromptUse()
 }

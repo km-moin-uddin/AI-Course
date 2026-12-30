@@ -32,6 +32,19 @@ class FakeProgressDao : ProgressDao {
     override suspend fun insertBadge(badge: BadgeEntity) {
         if (badge.badgeId !in badgeRows.value) badgeRows.value = badgeRows.value + (badge.badgeId to badge)
     }
+
+    private val bookmarkRows = MutableStateFlow<Map<String, BookmarkEntity>>(emptyMap())
+
+    override fun observeBookmarks(): Flow<List<BookmarkEntity>> = bookmarkRows.map { it.values.toList() }
+    override suspend fun bookmark(promptId: String): BookmarkEntity? = bookmarkRows.value[promptId]
+    override suspend fun insertBookmark(bookmark: BookmarkEntity) {
+        if (bookmark.promptId !in bookmarkRows.value) {
+            bookmarkRows.value = bookmarkRows.value + (bookmark.promptId to bookmark)
+        }
+    }
+    override suspend fun deleteBookmark(promptId: String) {
+        bookmarkRows.value = bookmarkRows.value - promptId
+    }
 }
 
 object DirectTransactionRunner : TransactionRunner {

@@ -11,6 +11,7 @@ import com.aipath.app.util.today
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -151,6 +152,23 @@ class RoomProgressRepository @Inject constructor(
                 )
             }
         }
+    }
+
+    override fun bookmarks(): Flow<Set<String>> =
+        dao.observeBookmarks().map { rows -> rows.map { it.promptId }.toSet() }
+
+    override suspend fun toggleBookmark(promptId: String): Boolean = tx.inTransaction {
+        if (dao.bookmark(promptId) != null) {
+            dao.deleteBookmark(promptId)
+            false
+        } else {
+            dao.insertBookmark(BookmarkEntity(promptId, time.nowMillis()))
+            true
+        }
+    }
+
+    override suspend fun recordPromptUse() {
+        dao.insertBadge(BadgeEntity(BadgeRules.FIRST_PROMPT, time.nowMillis()))
     }
 
     private suspend fun loadCatalog(): Catalog? =

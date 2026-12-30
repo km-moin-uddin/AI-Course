@@ -113,4 +113,19 @@ class RoomProgressRepositoryTest {
         repo.completeLesson("earn.basics.04", 4, 4)
         assertEquals(0, repo.progress().first().lesson("earn.basics.04")!!.lastPart)
     }
+
+    @Test
+    fun bookmarksToggle() = runBlocking {
+        assertTrue(repo.toggleBookmark("p.earn.ideas"))
+        assertEquals(setOf("p.earn.ideas"), repo.bookmarks().first())
+        assertFalse(repo.toggleBookmark("p.earn.ideas"))
+        assertTrue(repo.bookmarks().first().isEmpty())
+    }
+
+    @Test
+    fun promptUseEarnsFirstPromptBadgeOnce() = runBlocking {
+        repo.recordPromptUse()
+        repo.recordPromptUse()
+        assertEquals(setOf(BadgeRules.FIRST_PROMPT), repo.progress().first().badges)
+    }
 }
