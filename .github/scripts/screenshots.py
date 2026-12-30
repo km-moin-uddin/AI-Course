@@ -48,9 +48,22 @@ def find(label, exact=True):
     return best
 
 
+def dismiss_system_dialogs():
+    """Emulator hiccups ("Pixel Launcher isn't responding") cover the app; press Wait."""
+    for n in nodes():
+        if "isn't responding" in (n.get("text") or ""):
+            pos = find("Wait")
+            if pos:
+                adb("shell", "input", "tap", str(pos[0]), str(pos[1]))
+                time.sleep(2)
+            return True
+    return False
+
+
 def wait(label, exact=True, timeout=20):
     end = time.time() + timeout
     while time.time() < end:
+        dismiss_system_dialogs()
         pos = find(label, exact)
         if pos:
             return pos
@@ -141,6 +154,10 @@ def step(name, fn):
 
 
 def main():
+    # Let the freshly booted emulator settle before driving it.
+    time.sleep(30)
+    adb("shell", "input", "keyevent", "82", check=False)
+    dismiss_system_dialogs()
     adb("install", "-r", APK)
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "bn", check=False)
     adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS", check=False)
