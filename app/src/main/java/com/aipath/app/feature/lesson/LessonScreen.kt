@@ -122,6 +122,7 @@ fun LessonScreen(
                 onNext = { viewModel.next(onStartQuiz) },
                 onMode = viewModel::setMode,
                 onPractice = viewModel::setPractice,
+                onPromptUsed = viewModel::onPromptUsed,
                 onOpenMentor = onOpenMentor,
             )
         }
@@ -163,6 +164,7 @@ private fun LessonContent(
     onNext: () -> Unit,
     onMode: (PathMode) -> Unit,
     onPractice: (Int, Boolean) -> Unit,
+    onPromptUsed: () -> Unit,
     onOpenMentor: () -> Unit,
 ) {
     val pagerState = rememberPagerState(initialPage = state.currentPart) { state.parts.size }
@@ -203,10 +205,12 @@ private fun LessonContent(
                         onPractice = onPractice,
                         onCopy = { prompt ->
                             AiAppLauncher.copy(context, prompt)
+                            onPromptUsed()
                             showCopied()
                         },
                         onOpenAi = { prompt ->
                             AiAppLauncher.copyAndOpen(context, prompt, state.chatGptUrl)
+                            onPromptUsed()
                             showCopied()
                         },
                         onOpenMentor = onOpenMentor,

@@ -41,4 +41,16 @@ interface ProgressDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertBadge(badge: BadgeEntity)
+
+    @Query("SELECT * FROM bookmarks")
+    fun observeBookmarks(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM bookmarks WHERE promptId = :promptId")
+    suspend fun bookmark(promptId: String): BookmarkEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertBookmark(bookmark: BookmarkEntity)
+
+    @Query("DELETE FROM bookmarks WHERE promptId = :promptId")
+    suspend fun deleteBookmark(promptId: String)
 }

@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +45,19 @@ import com.aipath.app.ui.theme.AppTheme
 
 private const val SELECT_ANIM_MS = 150
 private val PLACEHOLDER = Regex("""\[[^\]]*]""")
+
+/** Prompt text with every `[placeholder]` in bold [color], so users see what to replace. */
+fun highlightPlaceholders(prompt: String, color: Color): AnnotatedString = buildAnnotatedString {
+    var last = 0
+    PLACEHOLDER.findAll(prompt).forEach { match ->
+        append(prompt.substring(last, match.range.first))
+        withStyle(SpanStyle(color = color, fontWeight = FontWeight.Bold)) {
+            append(match.value)
+        }
+        last = match.range.last + 1
+    }
+    append(prompt.substring(last))
+}
 
 /** Small rounded info chip, e.g. "লেসন ৪", "৭ মিনিট". */
 @Composable
@@ -103,19 +117,7 @@ fun PromptCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = AppTheme.colors
-    val highlighted = remember(prompt, colors) {
-        buildAnnotatedString {
-            var last = 0
-            PLACEHOLDER.findAll(prompt).forEach { match ->
-                append(prompt.substring(last, match.range.first))
-                withStyle(SpanStyle(color = colors.promptLabel, fontWeight = FontWeight.Bold)) {
-                    append(match.value)
-                }
-                last = match.range.last + 1
-            }
-            append(prompt.substring(last))
-        }
-    }
+    val highlighted = remember(prompt, colors) { highlightPlaceholders(prompt, colors.promptLabel) }
     Column(
         modifier = modifier
             .fillMaxWidth()

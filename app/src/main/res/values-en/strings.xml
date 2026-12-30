@@ -216,4 +216,26 @@
     <string name="badge_first_prompt">First prompt</string>
     <string name="badge_first_offer">First offer written</string>
     <string name="badge_track_done">Track complete</string>
+
+    <!-- Prompts (4.9) -->
+    <string name="cd_saved_prompts">Saved prompts</string>
+    <string name="prompts_search_hint">Search prompts: email, budget, design…</string>
+    <string name="cd_search_prompts">Search prompts</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="prompts_all">All</string>
+    <string name="category_earn">Earn</string>
+    <string name="category_study">Study</string>
+    <string name="category_pro">Work</string>
+    <string name="category_daily">Daily</string>
+    <string name="cd_copy_prompt">Copy prompt</string>
+    <string name="prompts_empty">Nothing found. Try other words.</string>
+    <string name="prompts_saved_title">Saved prompts</string>
+    <string name="prompts_saved_empty">No saved prompts yet. Open a prompt and tap the save mark.</string>
+    <string name="prompts_fields_hint">Replace the [ ] parts with your own details.</string>
+    <string name="action_open_gemini">Open in Gemini</string>
+    <string name="action_save">Save</string>
+    <string name="action_saved">Saved</string>
+    <string name="prompt_saved">Prompt saved</string>
+    <string name="prompt_unsaved">Removed from saved</string>
+    <string name="open_failed">No app found to open the link.</string>
 </resources>

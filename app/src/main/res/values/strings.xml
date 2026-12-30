@@ -229,4 +229,26 @@
     <string name="badge_first_prompt">প্রথম প্রম্পট</string>
     <string name="badge_first_offer">প্রথম অফার লেখা</string>
     <string name="badge_track_done">ট্র্যাক সম্পন্ন</string>
+
+    <!-- Prompts (4.9) -->
+    <string name="cd_saved_prompts">সেভ করা প্রম্পট</string>
+    <string name="prompts_search_hint">প্রম্পট খুঁজুন: ইমেইল, বাজেট, ডিজাইন…</string>
+    <string name="cd_search_prompts">প্রম্পট খুঁজুন</string>
+    <string name="cd_clear_search">লেখা মুছুন</string>
+    <string name="prompts_all">সব</string>
+    <string name="category_earn">আয়</string>
+    <string name="category_study">পড়াশোনা</string>
+    <string name="category_pro">পেশা</string>
+    <string name="category_daily">দৈনন্দিন</string>
+    <string name="cd_copy_prompt">প্রম্পট কপি করুন</string>
+    <string name="prompts_empty">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজুন।</string>
+    <string name="prompts_saved_title">সেভ করা প্রম্পট</string>
+    <string name="prompts_saved_empty">এখনো কোনো প্রম্পট সেভ করেননি। প্রম্পট খুলে সেভ চিহ্নে চাপুন।</string>
+    <string name="prompts_fields_hint">বন্ধনীর [ ] জায়গায় নিজের তথ্য বসান।</string>
+    <string name="action_open_gemini">Gemini-তে খুলুন</string>
+    <string name="action_save">সেভ করুন</string>
+    <string name="action_saved">সেভ করা আছে</string>
+    <string name="prompt_saved">প্রম্পট সেভ হয়েছে</string>
+    <string name="prompt_unsaved">সেভ থেকে সরানো হয়েছে</string>
+    <string name="open_failed">লিংক খোলার মতো কোনো অ্যাপ পাওয়া যায়নি।</string>
 </resources>
