@@ -37,6 +37,8 @@ class DataStoreUserPrefsRepository @Inject constructor(
             stored[Keys.REMINDER_TIME] = updated.reminderTimeMinutes
             stored[Keys.NAME] = updated.name
             stored[Keys.CUSTOM_INTEREST] = updated.customInterest
+            stored[Keys.MENTOR_INTERESTED] = updated.mentorInterested
+            stored[Keys.PREMIUM_INTERESTED] = updated.premiumInterested
             val lastTrack = updated.lastTrackId
             if (lastTrack == null) {
                 stored.remove(Keys.LAST_TRACK)
@@ -60,6 +62,8 @@ class DataStoreUserPrefsRepository @Inject constructor(
             name = this[Keys.NAME] ?: defaults.name,
             lastTrackId = this[Keys.LAST_TRACK],
             customInterest = this[Keys.CUSTOM_INTEREST] ?: defaults.customInterest,
+            mentorInterested = this[Keys.MENTOR_INTERESTED] ?: defaults.mentorInterested,
+            premiumInterested = this[Keys.PREMIUM_INTERESTED] ?: defaults.premiumInterested,
         )
     }
 
@@ -73,5 +77,7 @@ class DataStoreUserPrefsRepository @Inject constructor(
         val NAME = stringPreferencesKey("name")
         val LAST_TRACK = stringPreferencesKey("last_track_id")
         val CUSTOM_INTEREST = stringPreferencesKey("custom_interest")
+        val MENTOR_INTERESTED = booleanPreferencesKey("mentor_interested")
+        val PREMIUM_INTERESTED = booleanPreferencesKey("premium_interested")
     }
 }

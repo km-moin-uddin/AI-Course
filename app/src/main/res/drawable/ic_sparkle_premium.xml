@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium tile sparkle on a dark rounded square (docs/design/Premium.dc.html). Illustration: fixed colours. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#FF14161A"
+        android:pathData="M20,4h24a16,16 0,0 1,16,16v24a16,16 0,0 1,-16,16h-24a16,16 0,0 1,-16,-16v-24a16,16 0,0 1,16,-16z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,14l3.8,10.2L43,28l-10.2,3.8L29,42l-3.8,-10.2L15,28l10.2,-3.8z" />
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M45,36l1.8,4.2L51,42l-4.2,1.8L45,48l-1.8,-4.2L39,42l4.2,-1.8z" />
+</vector>

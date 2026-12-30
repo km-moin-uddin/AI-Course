@@ -23,6 +23,9 @@ data class UserPrefs(
     val lastTrackId: String? = null,
     /** Free text from the "অন্যান্য" chip on Interests (profession or interest), local only. */
     val customInterest: String = "",
+    /** "আমাকে জানাবেন" on the coming-soon sheets (measures interest, local only). */
+    val mentorInterested: Boolean = false,
+    val premiumInterested: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_GOAL = "earn"

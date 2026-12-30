@@ -2,9 +2,6 @@ package com.aipath.app.navigation
 
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +9,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
@@ -25,12 +25,12 @@ import androidx.navigation.toRoute
 import com.aipath.app.feature.done.LessonDoneScreen
 import com.aipath.app.feature.home.HomeScreen
 import com.aipath.app.feature.lesson.LessonScreen
-import com.aipath.app.feature.mentor.MentorScreen
 import com.aipath.app.feature.onboarding.GoalScreen
 import com.aipath.app.feature.onboarding.InterestsScreen
 import com.aipath.app.feature.onboarding.WelcomeScreen
 import com.aipath.app.feature.path.PathScreen
-import com.aipath.app.feature.premium.PremiumScreen
+import com.aipath.app.feature.soon.ComingSoon
+import com.aipath.app.feature.soon.ComingSoonSheet
 import com.aipath.app.feature.progress.ProgressScreen
 import com.aipath.app.feature.prompts.PromptsScreen
 import com.aipath.app.feature.quiz.QuizScreen
@@ -45,6 +45,8 @@ fun AppNavHost(
     navController: NavHostController = rememberNavController(),
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
+    // Mentor (Phase 2) and Premium (Phase 3) open as "শীঘ্রই আসছে" sheets in the demo.
+    var comingSoon by rememberSaveable { mutableStateOf<ComingSoon?>(null) }
     val currentTab = backStackEntry?.destination?.toTopTab()
 
     Box(Modifier.fillMaxSize()) {
@@ -92,7 +94,7 @@ fun AppNavHost(
                 LessonScreen(
                     onClose = { navController.popBackStack() },
                     onStartQuiz = { locale -> navController.navigate(Route.Quiz(route.lessonId, locale)) },
-                    onOpenMentor = { navController.navigate(Route.Mentor) },
+                    onOpenMentor = { comingSoon = ComingSoon.Mentor },
                 )
             }
             composable<Route.Quiz> { entry ->
@@ -133,20 +135,10 @@ fun AppNavHost(
             }
             composable<Route.Prompts> { PromptsScreen() }
             composable<Route.Progress> { ProgressScreen() }
-            // Grows out of the AI Mentor button (bottom right) and shrinks back into it.
-            composable<Route.Mentor>(
-                enterTransition = {
-                    scaleIn(tween(260), initialScale = 0.85f, transformOrigin = MentorOrigin) + fadeIn(tween(260))
-                },
-                popExitTransition = {
-                    scaleOut(tween(220), targetScale = 0.85f, transformOrigin = MentorOrigin) + fadeOut(tween(220))
-                },
-            ) { MentorScreen(onBack = { navController.popBackStack() }) }
-            composable<Route.Premium> { PremiumScreen(onBack = { navController.popBackStack() }) }
             composable<Route.Settings> {
                 SettingsScreen(
                     onBack = { navController.popBackStack() },
-                    onOpenPremium = { navController.navigate(Route.Premium) },
+                    onOpenPremium = { comingSoon = ComingSoon.Premium },
                 )
             }
         }
@@ -155,7 +147,7 @@ fun AppNavHost(
             FloatingNavBar(
                 selected = currentTab,
                 onSelect = { tab -> navController.navigateToTab(tab) },
-                onMentorClick = { navController.navigate(Route.Mentor) },
+                onMentorClick = { comingSoon = ComingSoon.Mentor },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
@@ -166,6 +158,10 @@ fun AppNavHost(
                     ),
             )
         }
+    }
+
+    comingSoon?.let { feature ->
+        ComingSoonSheet(feature = feature, onDismiss = { comingSoon = null })
     }
 }
 
@@ -192,6 +188,3 @@ private fun NavHostController.navigateToTab(tab: TopTab) {
         restoreState = true
     }
 }
-
-/** Where the AI Mentor FAB sits on screen, as a fraction of the screen size. */
-private val MentorOrigin = TransformOrigin(pivotFractionX = 0.9f, pivotFractionY = 0.95f)

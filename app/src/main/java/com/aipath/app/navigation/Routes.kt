@@ -25,7 +25,5 @@ sealed interface Route {
     ) : Route
     @Serializable data object Prompts : Route
     @Serializable data object Progress : Route
-    @Serializable data object Mentor : Route
-    @Serializable data object Premium : Route
     @Serializable data object Settings : Route
 }

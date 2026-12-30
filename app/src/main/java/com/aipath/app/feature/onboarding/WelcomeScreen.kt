@@ -1,5 +1,6 @@
 package com.aipath.app.feature.onboarding
 
+import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -22,6 +23,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.launch
@@ -215,13 +217,23 @@ private fun StartButton(onClick: () -> Unit) {
     val padding = 6.dp
 
     // Gentle hint: the chevrons drift right and back so people see they can swipe.
-    val hint = rememberInfiniteTransition(label = "swipeHint")
-    val chevronShift by hint.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "chevronShift",
-    )
+    // Skipped when the system "Remove animations" setting is on (BUILD_SPEC.md 5.5).
+    val context = LocalContext.current
+    val animationsOn = remember {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+    }
+    val chevronShift = if (animationsOn) {
+        val hint = rememberInfiniteTransition(label = "swipeHint")
+        val shift by hint.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "chevronShift",
+        )
+        shift
+    } else {
+        0f
+    }
 
     fun complete() {
         scope.launch {

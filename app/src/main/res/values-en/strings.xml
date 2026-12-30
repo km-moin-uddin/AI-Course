@@ -238,4 +238,46 @@
     <string name="prompt_saved">Prompt saved</string>
     <string name="prompt_unsaved">Removed from saved</string>
     <string name="open_failed">No app found to open the link.</string>
+
+    <!-- Reminders (8.6) -->
+    <string name="reminder_channel_name">Daily reminder</string>
+    <string name="reminder_channel_description">Reminds you to learn every day</string>
+    <string name="reminder_minutes_left">Your %1$s minutes for today are waiting. Keep your streak going!</string>
+    <string name="reminder_next_lesson">Next lesson: %1$s</string>
+    <string name="reminder_start_today">Start today with one short lesson.</string>
+
+    <!-- Coming soon sheets (4.10, 4.12) -->
+    <string name="soon_badge">Coming soon</string>
+    <string name="soon_mentor_title">AI Mentor is coming soon</string>
+    <string name="soon_mentor_body">For now, copy a lesson prompt and use it in your own ChatGPT or Gemini.</string>
+    <string name="soon_premium_title">AI Path Premium is coming soon</string>
+    <string name="soon_premium_body">Premium will add more mentor questions, every track, AI feedback on practice and a certificate. The free part stays free.</string>
+    <string name="soon_notify_me">Let me know</string>
+    <string name="soon_notify_me_caption">We will tell you in the app when it is ready. Nothing leaves your phone.</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Settings (4.13) -->
+    <string name="settings_profile">Profile</string>
+    <string name="settings_name">Your name (optional)</string>
+    <string name="settings_name_hint">Type your name</string>
+    <string name="settings_name_caption">Shown with the greeting on Home. Stays on your phone.</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_learning">Learning</string>
+    <string name="settings_daily_goal">Daily goal</string>
+    <string name="settings_goal_option">%1$s min</string>
+    <string name="settings_reminder">Daily reminder</string>
+    <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_notifications_off">Notifications are off for this app, so reminders will not show.</string>
+    <string name="settings_turn_on_notifications">Turn on notifications</string>
+    <string name="settings_more">More</string>
+    <string name="settings_premium">Premium</string>
+    <string name="settings_feedback">Send feedback</string>
+    <string name="settings_feedback_missing">The feedback form has not been added yet.</string>
+    <string name="settings_share">Share the app</string>
+    <string name="settings_share_text">I am learning AI in short lessons on the AI Path app. Take a look!</string>
+    <string name="settings_about">About AI Path</string>
+    <string name="settings_about_body">AI Path is an app for learning to use AI. It does not promise any income; results depend on your effort, the quality of your work and patience. Example characters in lessons are made up to explain ideas. Tool prices change, so check the tool\'s website before buying. Your name, progress and settings stay on this phone; nothing is sent anywhere.</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="cd_switch_on">On</string>
+    <string name="cd_switch_off">Off</string>
 </resources>

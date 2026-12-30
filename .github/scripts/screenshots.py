@@ -4,6 +4,8 @@ Run by .github/workflows/screenshots.yml. Finds elements by their visible text o
 content description (uiautomator dump), so it needs no test libraries in the app.
 Usage: python3 screenshots.py <apk> <out_dir>
 """
+import base64
+import io
 import os
 import re
 import subprocess
@@ -53,6 +55,7 @@ def wait(label, exact=True, timeout=20):
         if pos:
             return pos
         time.sleep(1)
+    debug_dump()
     raise RuntimeError(f"not found: {label}")
 
 
@@ -64,9 +67,35 @@ def tap(label, exact=True, timeout=20):
 
 def shot(name):
     time.sleep(1.0)
+    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, check=True).stdout
     with open(os.path.join(OUT, f"{name}.png"), "wb") as f:
-        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, check=True).stdout)
+        f.write(png)
     print("saved", name, flush=True)
+    log_image(name, png)
+
+
+def log_image(name, png):
+    """Small JPEG as base64 in the job log, so screenshots can be read without the artifact."""
+    try:
+        from PIL import Image
+        img = Image.open(io.BytesIO(png)).convert("RGB")
+        img.thumbnail((540, 1200))
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=78)
+        data = base64.b64encode(buf.getvalue()).decode()
+    except Exception as e:
+        print("log_image failed", e, flush=True)
+        return
+    size = 4000
+    parts = [data[i:i + size] for i in range(0, len(data), size)]
+    for i, part in enumerate(parts):
+        print(f"@@SHOT {name} {i + 1}/{len(parts)} {part}", flush=True)
+
+
+def debug_dump():
+    texts = [(n.get("text") or n.get("content-desc")) for n in nodes()]
+    print("visible:", [t for t in texts if t][:60], flush=True)
+    print(adb("shell", "dumpsys", "window", check=False).count("aipath"), "window refs", flush=True)
 
 
 def scroll_down():
@@ -115,7 +144,8 @@ def main():
     adb("install", "-r", APK)
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "bn", check=False)
     adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS", check=False)
-    adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+    time.sleep(5)
 
     def onboarding():
         wait("শুরু করি", timeout=60)
@@ -194,7 +224,19 @@ def main():
         adb("shell", "input", "keyevent", "4")
         time.sleep(1)
         tap("AI মেন্টর")
-        shot("23-mentor")
+        wait("ঠিক আছে")
+        shot("23-mentor-coming-soon")
+        tap("ঠিক আছে")
+        tap("হোম")
+        tap("রিমাইন্ডার সেটিংস")
+        wait("প্রোফাইল")
+        shot("24-settings")
+        scroll_down()
+        shot("25-settings-more")
+        tap("প্রিমিয়াম")
+        wait("ঠিক আছে")
+        shot("26-premium-coming-soon")
+        tap("ঠিক আছে")
         adb("shell", "input", "keyevent", "4")
 
     def english():
@@ -202,7 +244,7 @@ def main():
         adb("shell", "am", "force-stop", PKG)
         adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity")
         wait("Learning pillars", timeout=30)
-        shot("24-home-english")
+        shot("27-home-english")
 
     for name, fn in [("onboarding", onboarding), ("first_lessons", first_lessons),
                      ("lesson_four", lesson_four), ("tabs", tabs), ("english", english)]:
