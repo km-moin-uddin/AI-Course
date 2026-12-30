@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -425,7 +426,7 @@ private fun PillarCard(pillar: PillarCardUi, onClick: () -> Unit, modifier: Modi
                 color = colors.ink,
             )
             Text(
-                text = stringResource(R.string.home_track_count, localizedNumber(pillar.trackCount)),
+                text = pluralStringResource(R.plurals.home_track_count, pillar.trackCount, localizedNumber(pillar.trackCount)),
                 style = AppTheme.type.caption.copy(fontWeight = FontWeight.Normal),
                 color = colors.muted,
             )

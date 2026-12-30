@@ -203,7 +203,6 @@
     <string name="home_all_done_body">অন্য পিলারগুলো ঘুরে দেখুন।</string>
     <string name="home_pillars">শেখার পিলার</string>
     <string name="home_see_all">সব দেখুন</string>
-    <string name="home_track_count">%1$sটি ট্র্যাক</string>
 
     <!-- Progress (4.11) -->
     <string name="progress_week">সপ্তাহ</string>
@@ -300,4 +299,8 @@
     <string name="time_night" translatable="false">রাত</string>
     <string name="cd_switch_on">চালু</string>
     <string name="cd_switch_off">বন্ধ</string>
+    <plurals name="home_track_count">
+        <item quantity="one">%1$sটি ট্র্যাক</item>
+        <item quantity="other">%1$sটি ট্র্যাক</item>
+    </plurals>
 </resources>

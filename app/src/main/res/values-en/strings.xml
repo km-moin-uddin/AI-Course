@@ -173,7 +173,7 @@
     <string name="greeting_afternoon">Good afternoon,</string>
     <string name="greeting_evening">Good evening,</string>
     <string name="greeting_night">Hello,</string>
-    <string name="home_default_name">there</string>
+    <string name="home_default_name">friend</string>
     <string name="cd_reminders">Reminder settings</string>
     <string name="home_streak">%1$s-day streak</string>
     <string name="home_today_goal">Today %1$s/%2$s lessons</string>
@@ -192,7 +192,6 @@
     <string name="home_all_done_body">Have a look at the other pillars.</string>
     <string name="home_pillars">Learning pillars</string>
     <string name="home_see_all">See all</string>
-    <string name="home_track_count">%1$s tracks</string>
 
     <!-- Progress (4.11) -->
     <string name="progress_week">Week</string>
@@ -280,4 +279,8 @@
     <string name="settings_version">Version %1$s</string>
     <string name="cd_switch_on">On</string>
     <string name="cd_switch_off">Off</string>
+    <plurals name="home_track_count">
+        <item quantity="one">%1$s track</item>
+        <item quantity="other">%1$s tracks</item>
+    </plurals>
 </resources>
